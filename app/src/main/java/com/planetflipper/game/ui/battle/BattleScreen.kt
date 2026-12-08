@@ -470,7 +470,7 @@ fun BattleScreen(
 
                 // Skill Cut-In Banner
                 val cutIn = engine.activeCutIn
-                AnimatedVisibility(
+                androidx.compose.animation.AnimatedVisibility(
                     visible = cutIn != null,
                     enter = fadeIn(),
                     exit = fadeOut(),
