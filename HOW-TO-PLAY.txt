@@ -1,0 +1,82 @@
+World Flipper (globalized CN 1.8.1) on StarPoint - how to play
+==============================================================
+
+This folder is GlobalPoint: a private World Flipper server (StarPoint) that plays the CN game in
+English, fully offline on your PC. README.md has the full steps and the download links.
+中文说明：HOW-TO-PLAY.zh-CN.txt
+
+You don't need these steps just to play: the README's quick start (the OBB and StarPoint Companion)
+works on a phone or in an emulator, with no server on the PC. The steps below run the server on the
+PC, which setups 2 and 3 (and custom units) need.
+
+What you need
+  - Windows PC with Node.js 22 (https://nodejs.org/en/download, pick version 22). Newer versions
+    (23, 24 and up) need Visual Studio's C++ build tools to install the server's packages; see
+    docs/INSTALL.md, "Installing the server on a PC", step 1.
+  - An Android emulator (e.g. LDPlayer) or an Android phone connected with adb. The game talks to
+    127.0.0.1:8000, so on an emulator it reaches your PC through "adb reverse" (done for you).
+  - About 12 GB of free space on the PC (the CN game files), and room for the OBB (~10.3 GB) on the
+    emulator or phone.
+  - Downloads (links in README.md):
+      the game APK (build 25), the OBB in 3 parts (game files 1.4.800) and starpoint-data.zip
+        (221 MB) from the Google Drive folder, plus the comics zip (1.4 GB) if you want comics;
+      the CN game files (CN CDN 1.4.54, six cn-cdn.tar.part.* files, ~10.1 GB) from
+        https://github.com/dennis96292/.cdn/releases/tag/cdn-1.4.54
+
+First time
+  1. Unpack the CN game files into this folder's .cdn folder (make it first). In Command Prompt, in
+     the download folder:
+       copy /b cn-cdn.tar.part.00 + cn-cdn.tar.part.01 + cn-cdn.tar.part.02 + cn-cdn.tar.part.03 + cn-cdn.tar.part.04 + cn-cdn.tar.part.05 cn-cdn.tar
+       tar -xf cn-cdn.tar -C <this folder>\.cdn
+     (Git Bash, Linux, macOS: cat cn-cdn.tar.part.* | tar -x -C <this folder>/.cdn)
+     You get .cdn\cn\... Delete cn-cdn.tar and the parts afterwards.
+  2. Unzip starpoint-data.zip (and the comics zip) into this folder itself.
+  3. Put the game APK in an "apk" folder here, or install it on the emulator yourself. Put the three
+     OBB parts on the emulator or phone, in Internal storage/starpoint_game (docs/INSTALL.md, setup 1,
+     "By hand", steps 1-4).
+  4. Run setup.bat. It installs the server's packages (needs internet once), builds the server,
+     makes .env, and checks the game files (it says what's missing, if anything). If adb is found
+     it offers to install the APK from the apk folder, then starts the server.
+  5. Open the game. The very first screen is the CN publisher's user agreement and privacy notice in
+     Chinese: the right-hand button (同意) agrees and continues, the left one (拒绝) declines and closes
+     the game. Then it unpacks the OBB (only the first time, a few minutes), and you can play.
+
+Every other time
+  Run start-cn.bat, then open the game. Close the server window to stop the server.
+
+Updating (no need to install again)
+  1. Close the server and back up your save: copy the .database folder somewhere safe.
+  2. Get the new code: unpack the new ZIP from GitHub and copy everything in it over this folder
+     (choose Replace), or run git pull here.
+  3. Delete the node_modules folder, then run setup.bat again.
+  4. If there is a newer starpoint-data.zip on the Drive, unzip it into this folder again.
+  Your save, game files and settings (.database, .cdn, .env) stay as they are.
+  More detail: docs/INSTALL.md, "Updating the server on a PC".
+
+Dashboard
+  With the server running, open http://127.0.0.1:8000 in your browser:
+  - Server time: visit past and future content. New installs start on 2021-10-26, the CN game's
+    launch; events CN never ran are in 2020. Units play with the kit they had on that date.
+  - Quest drop amount: 1x (the default) is the base game's own amounts; original StarPoint gave
+    10x. Raise it (up to 100x) for less grind.
+  - Daily paid beads and free mails: the paid beads with each daily login bonus (150 by default),
+    and the never-ending Bread, Mana and EXP mails.
+  - Events, Summons, Campaigns: move any event, summon banner, login bonus or free pull to any date.
+  - News and Players: in-game news posts, accounts, saves and gifts.
+  - Game settings > Game language: 简体中文 plays the game in CN's own Chinese (docs/CHINESE.md). The
+    sidebar's Dashboard language switches the dashboard itself to Chinese.
+
+After updating the game app
+  Clear the game's cache once: Android Settings > Apps > World Flipper (listed as 世界弹射物语) > Storage > Clear cache
+  (not Clear data: that deletes the downloaded game files).
+
+Notes
+  - Events start on their original CN dates; schedule the ones you want from the dashboard. Each
+    change builds a small game update that the game downloads the next time it reaches the title.
+    The server builds it in the background (a minute or two). If you open the game too soon and get
+    an error (like C8601) or a frozen screen, close the game fully, wait a minute, and open it again.
+  - Settings are in .env (copied from .env.example on first setup). LISTEN_HOST "127.0.0.1" keeps
+    the server and its dashboard to this PC.
+  - Linux/macOS: setup.sh and start-cn.sh do the same but are untested.
+  - To play on a phone (with the server on the phone, or on this PC), see docs/INSTALL.md: setups 1, 2
+    and 3 (README.md has the quick phone steps). Google Drive downloads: https://drive.google.com/drive/folders/1EdY0GajMm-v6c219s02ZnuEz0u_0XdOO

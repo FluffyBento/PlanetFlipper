@@ -1,0 +1,452 @@
+<!doctype html>
+<html>
+
+<head>
+    <script src="/public/js/i18n.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/public/tailwind.css">
+    <title>Starpoint</title>
+</head>
+
+<body
+    class="bg-background text-on-surface relative mt-16 m-auto max-w-screen-2xl min-h-screen box-border flex flex-col items-start px-3 pb-3">
+    <header class="flex gap-3 items-center md:justify-start justify-center mb-3 w-full">
+        <img src="/public/img/logo.png" class="w-9 h-9">
+        <h1 class="text-4xl mt-4 font-black mb-4 text-on-background">Starpoint</h1>
+    </header>
+    <div class="md:grid md:grid-cols-sidebar flex flex-col gap-5 w-full h-fit">
+        <nav class="px-3 py-5 gap-3 flex flex-col bg-surface-container-low rounded-3xl h-fit w-full">
+            <div
+                class="px-5 py-3 flex gap-3 items-center bg-primary rounded-full w-full font-bold text-on-primary text-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-primary">
+                    <path
+                        d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Zm80-400h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z" />
+                </svg>
+                Overview
+            </div>
+            <a href="/settings" data-nav="settings"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M370-80l-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm70-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z" />
+                </svg>
+                Game settings
+            </a>
+            <a href="/events"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path
+                        d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-160 0q-17 0-28.5-11.5T280-440q0-17 11.5-28.5T320-480q17 0 28.5 11.5T360-440q0 17-11.5 28.5T320-400Zm320 0q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-160 0q-17 0-28.5-11.5T280-280q0-17 11.5-28.5T320-320q17 0 28.5 11.5T360-280q0 17-11.5 28.5T320-240Zm320 0q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z" />
+                </svg>
+                Events
+            </a>
+            <a href="/summons" data-nav="summons"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M480-80 371-371 80-480l291-109 109-291 109 291 291 109-291 109L480-80Z" />
+                </svg>
+                Summons
+            </a>
+            <a href="/campaigns" data-nav="campaigns"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M160-280v80h640v-80H160Zm0-440h88q-5-9-6.5-19t-1.5-21q0-50 35-85t85-35q30 0 55.5 15.5T460-826l20 26 20-26q18-24 44-39t56-15q50 0 85 35t35 85q0 11-1.5 21t-6.5 19h88q33 0 56.5 23.5T880-640v440q0 33-23.5 56.5T800-120H160q-33 0-56.5-23.5T80-200v-440q0-33 23.5-56.5T160-720Zm0 320h640v-240H596l84 114-64 46-136-184-136 184-64-46 82-114H160v240Zm200-320q17 0 28.5-11.5T400-760q0-17-11.5-28.5T360-800q-17 0-28.5 11.5T320-760q0 17 11.5 28.5T360-720Zm240 0q17 0 28.5-11.5T640-760q0-17-11.5-28.5T600-800q-17 0-28.5 11.5T560-760q0 17 11.5 28.5T600-720Z" />
+                </svg>
+                Campaigns
+            </a>
+            <a href="/news" data-nav="news"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M160-120q-33 0-56.5-23.5T80-200v-560q0-33 23.5-56.5T160-840h640q33 0 56.5 23.5T880-760v560q0 33-23.5 56.5T800-120H160Zm0-80h640v-560H160v560Zm80-80h480v-80H240v80Zm0-160h160v-240H240v240Zm240 0h240v-80H480v80Zm0-160h240v-80H480v80ZM160-200v-560 560Z" />
+                </svg>
+                News
+            </a>
+            <a href="/mail" data-nav="mail"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z" />
+                </svg>
+                Mail
+            </a>
+            <a href="/player"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path
+                        d="M40-160v-112q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v112H40Zm720 0v-120q0-44-24.5-84.5T666-434q51 6 96 20.5t84 35.5q36 20 55 44.5t19 53.5v120H760ZM360-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm400-160q0 66-47 113t-113 47q-11 0-28-2.5t-28-5.5q27-32 41.5-71t14.5-81q0-42-14.5-81T544-792q14-5 28-6.5t28-1.5q66 0 113 47t47 113ZM120-240h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0 320Zm0-400Z" />
+                </svg>
+                Players
+            </a>
+            <a href="/unit-editor" data-nav="unit-editor"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z" />
+                </svg>
+                Unit editor
+            </a>
+            <a href="https://github.com/NekoWeeb19/globalpoint"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path
+                        d="M320-240 80-480l240-240 57 57-184 184 183 183-56 56Zm320 0-57-57 184-184-183-183 56-56 240 240-240 240Z" />
+                </svg>
+                Source Code
+            </a>
+            <a href="https://github.com/Duosion/starpoint"
+                class="px-5 text-sm text-on-surface-variant hover:underline">Based on StarPoint</a>
+        </nav>
+        <article class="w-full flex flex-col gap-5">
+            <section id="clock" class="flex flex-col p-5 border border-outline-variant rounded-3xl w-full gap-4">
+                <div class="flex flex-col gap-1">
+                    <h3 class="text-xl text-on-background font-semibold">Time</h3>
+                    <p class="text-on-surface-variant">The server's date decides which events and banners are on. Change it to visit past and future content.</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <div class="flex flex-col gap-1 p-4 rounded-2xl bg-surface-container flex-1 min-w-[14rem]">
+                        <span class="text-sm text-on-surface-variant">Server time (UTC)</span>
+                        <span id="server-now" class="text-xl font-semibold text-on-background">...</span>
+                        <span id="server-local" class="text-sm text-on-surface-variant"></span>
+                    </div>
+                    <div class="flex flex-col gap-1 p-4 rounded-2xl bg-surface-container flex-1 min-w-[14rem]">
+                        <span class="text-sm text-on-surface-variant">Real time (UTC)</span>
+                        <span id="real-now" class="text-xl font-semibold text-on-background">...</span>
+                        <span id="real-local" class="text-sm text-on-surface-variant"></span>
+                    </div>
+                    <div class="flex flex-col gap-1 p-4 rounded-2xl bg-surface-container flex-1 min-w-[14rem]">
+                        <span class="text-sm text-on-surface-variant">Next daily reset</span>
+                        <span id="reset-in" class="text-xl font-semibold text-on-background">...</span>
+                        <span class="text-sm text-on-surface-variant">05:00 UTC, by the real clock (login bonus, daily missions)</span>
+                    </div>
+                </div>
+                <p id="clock-note" class="text-sm text-on-surface-variant"></p>
+                <div class="flex flex-col gap-2 p-4 rounded-2xl bg-surface-container">
+                    <div class="flex gap-3 flex-wrap items-center">
+                        <button type="button" id="next-day" class="text-base bg-primary text-on-primary h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-primary before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">Start the next day now</button>
+                    </div>
+                    <span class="text-sm text-on-surface-variant">Don't want to wait for 05:00 UTC? Press this, then close and reopen the game: its next login is a new day (the next login bonus with its daily beads, daily missions, Boss Boost, daily first summons and free pulls, solo boss tickets, today's shop limits). The server's date doesn't change. Pressing it again before logging in still counts as one day.</span>
+                    <p id="next-day-message" class="text-sm text-on-surface-variant" role="status"></p>
+                </div>
+                <form id="set-time" class="flex gap-3 flex-wrap items-center">
+                    <label for="time" class="sr-only">Server date and time (UTC)</label>
+                    <input id="time" name="time" type="datetime-local" step="1" value="{{currentServerTime}}" class="bg-surface-container rounded-2xl border border-outline-variant p-3" required />
+                    <button type="submit" class="text-base bg-primary text-on-primary h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-primary before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">Set time</button>
+                </form>
+                <div class="flex gap-3 flex-wrap items-center">
+                    <button type="button" id="jump-day" class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-surface before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">+1 day</button>
+                    <button type="button" id="jump-week" class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-surface before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">+1 week</button>
+                    <button type="button" id="jump-next" class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-surface before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">Next event</button>
+                    <button type="button" id="jump-undo" class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-surface before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none" disabled>Undo</button>
+                </div>
+                <p id="jump-next-note" class="text-sm text-on-surface-variant" hidden>Next event: no event or summon banner starts after the server's date. The CN game's own events end in 2025; ones you move later on the Events or Summons tab count.</p>
+                <p id="time-message" class="text-sm text-on-surface-variant" role="status"></p>
+                <details class="flex flex-col gap-3">
+                    <summary class="cursor-pointer text-on-surface-variant">More</summary>
+                    <div class="flex flex-col gap-3 pt-3">
+                        <div class="flex gap-3 flex-wrap items-center">
+                            <button type="button" id="reset-time" class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-surface before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">Reset to the real time</button>
+                            <button type="button" id="match-real-time" class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-surface before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">Match real time (keep date)</button>
+                        </div>
+                        <p class="text-sm text-on-surface-variant">Match real time keeps the server's date but sets its time of day to the real one, so the server's day turns over with the daily reset.</p>
+                    </div>
+                </details>
+            </section>
+
+            <section id="whats-on" class="flex flex-col p-5 border border-outline-variant rounded-3xl w-full gap-4">
+                <div class="flex flex-col gap-1">
+                    <h3 class="text-xl text-on-background font-semibold">What's on now</h3>
+                    <p class="text-on-surface-variant">Events and summon banners running at the server's date in the CN app, on their own dates or yours.</p>
+                </div>
+                <ul id="on-now" class="flex flex-col gap-2"></ul>
+                <h3 class="text-xl text-on-background font-semibold">Starting in the next 7 days</h3>
+                <ul id="on-next" class="flex flex-col gap-2"></ul>
+                <p id="whats-on-message" class="text-sm text-on-surface-variant" role="status"></p>
+            </section>
+
+            <section id="phone" class="flex flex-col p-5 border border-outline-variant rounded-3xl w-full gap-4">
+                <h3 class="text-xl text-on-background font-semibold">Play on a phone over Wi-Fi</h3>
+                <p class="text-on-surface-variant">Download a connection file, then put it on the phone in <code>Android/obb/com.leiting.wf/</code> (the same folder as the OBB). The game (build 23 or newer) then connects to this PC over Wi-Fi, with no cable or adb. Close and reopen the game after adding or changing it; the title screen shows which server it's on. Delete the file to go back to normal.</p>
+                <div id="phone-off" class="hidden flex flex-col gap-2 text-on-surface-variant">
+                    <p>This server only accepts connections from this PC right now. To let a phone in, set this in the <code>.env</code> file and restart the server (and allow it if Windows asks about the firewall):</p>
+                    <pre class="bg-surface-container rounded-2xl border border-outline-variant p-3 text-on-surface overflow-x-auto">LISTEN_HOST="0.0.0.0"</pre>
+                </div>
+                <div id="phone-on" class="hidden flex flex-col gap-3">
+                    <label for="phone-address" class="font-semibold text-on-background">This PC's address on your Wi-Fi</label>
+                    <div class="flex gap-3 flex-wrap items-center">
+                        <select id="phone-address" class="bg-surface-container rounded-2xl border border-outline-variant p-3"></select>
+                        <a id="phone-download" href="#"
+                            class="text-base bg-primary text-on-primary h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-primary before:hover:opacity-[0.12] transition-opacity">Download phone connection file</a>
+                    </div>
+                    <p class="text-sm text-on-surface-variant">If there's more than one, pick the one starting with 192.168 or 10. The phone must be on the same Wi-Fi.</p>
+                </div>
+                <p id="phone-message" class="text-sm text-on-surface-variant" role="status"></p>
+                <script>
+                    (function () {
+                        const $ = (id) => document.getElementById(id)
+                        const update = () => {
+                            $("phone-download").href = "/api/server/phone-connection/server.txt?host=" + encodeURIComponent($("phone-address").value)
+                        }
+                        fetch("/api/server/phone-connection").then(r => r.json()).then(data => {
+                            if (data.onPhone) { $("phone").classList.add("hidden"); return }
+                            if (!data.onNetwork) { $("phone-off").classList.remove("hidden"); return }
+                            if (data.addresses.length === 0) { $("phone-message").textContent = "No Wi-Fi or network address found on this PC."; return }
+                            for (const address of data.addresses) {
+                                const option = document.createElement("option")
+                                option.value = address
+                                option.textContent = address + ":" + data.port
+                                $("phone-address").appendChild(option)
+                            }
+                            $("phone-on").classList.remove("hidden")
+                            update()
+                        }).catch(error => { $("phone-message").textContent = "Could not load: " + error.message })
+                        $("phone-address").addEventListener("change", update)
+                    })()
+                </script>
+            </section>
+        </article>
+    </div>
+
+    <script>
+        (function () {
+            const $ = (id) => document.getElementById(id)
+            const DAY = 86400000
+            const RESET_HOUR = 5
+            let clock = null
+            let events = []
+            let busy = false
+
+            const pad = (n) => String(n).padStart(2, "0")
+            const utc = (ms) => new Date(ms).toISOString().slice(0, 16).replace("T", " ")
+            const local = (ms) => new Date(ms).toLocaleString(window.dashboardLanguage === "zh" ? "zh-CN" : undefined, { dateStyle: "medium", timeStyle: "short" })
+            const forInput = (ms) => new Date(ms).toISOString().slice(0, 19)
+            const serverNow = () => clock === null ? NaN : Date.parse(clock.serverDate) + (clock.ticking ? Date.now() - clock.loadedAt : 0)
+
+            function span(ms) {
+                const minutes = Math.max(0, Math.round(ms / 60000))
+                const d = Math.floor(minutes / 1440), h = Math.floor((minutes % 1440) / 60), m = minutes % 60
+                if (d > 0) return d + " d " + h + " h"
+                if (h > 0) return h + " h " + m + " min"
+                return m + " min"
+            }
+
+            // the next 05:00 UTC by the real clock
+            function nextReset() {
+                const now = new Date()
+                const reset = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), RESET_HOUR)
+                return reset > now.getTime() ? reset : reset + DAY
+            }
+
+            function showClock() {
+                const now = serverNow()
+                if (isNaN(now)) return
+                $("server-now").textContent = utc(now)
+                $("server-local").textContent = "Your time: " + local(now)
+                $("real-now").textContent = utc(Date.now())
+                const sameDay = utc(now).slice(0, 10) === utc(Date.now()).slice(0, 10)
+                $("real-local").textContent = "Your time: " + local(Date.now()) + (sameDay ? "" : " (the server is on another date)")
+                $("reset-in").textContent = "in " + span(nextReset() - Date.now())
+            }
+
+            // an event's dates as the CN app runs it: your dates, else CN's own, else the original ones
+            function datesOf(event) {
+                const from = event.scheduled ?? event.cn ?? event.original
+                return { start: Date.parse(from.start), end: Date.parse(from.end) }
+            }
+            // events that run for years (permanent portals, The Haunt) are always on: not listed
+            const PERMANENT = 400 * DAY
+            function listed() {
+                return events.filter(e => e.servers.includes("cn")).map(e => ({ event: e, ...datesOf(e) }))
+                    .filter(x => !isNaN(x.start) && !isNaN(x.end) && x.end - x.start < PERMANENT)
+            }
+
+            function row(x, text, jump) {
+                const item = document.createElement("li")
+                item.className = "flex flex-wrap gap-3 items-center"
+                if (x.event.image) {
+                    const img = document.createElement("img")
+                    img.src = x.event.image
+                    img.alt = ""
+                    img.loading = "lazy"
+                    img.className = "w-32 max-w-full rounded-lg"
+                    item.appendChild(img)
+                }
+                const badge = document.createElement("span")
+                badge.className = "px-3 py-1 rounded-full text-sm bg-surface-container-high text-on-surface"
+                badge.textContent = x.event.family === "gacha" ? (x.event.bannerType === "armament" ? "Armament banner" : "Unit banner") : x.event.familyLabel
+                const name = document.createElement("span")
+                name.className = "text-on-surface"
+                name.textContent = x.event.name + (x.event.rerun ? " (rerun)" : "")
+                const when = document.createElement("span")
+                when.className = "text-on-surface-variant"
+                when.textContent = text
+                item.append(badge, name, when)
+                if (jump) {
+                    const button = document.createElement("button")
+                    button.type = "button"
+                    button.className = "text-sm text-on-surface-variant underline"
+                    button.textContent = "Jump to its start"
+                    button.addEventListener("click", () => jumpTo(x.start, "the start of " + x.event.name))
+                    item.appendChild(button)
+                }
+                return item
+            }
+
+            function renderLists() {
+                const now = serverNow()
+                if (isNaN(now) || events.length === 0) return
+                const all = listed()
+                const live = all.filter(x => x.start <= now && now <= x.end).sort((a, b) => a.end - b.end)
+                const next = all.filter(x => x.start > now && x.start <= now + 7 * DAY).sort((a, b) => a.start - b.start)
+                const fill = (list, items, make, empty) => {
+                    list.replaceChildren()
+                    if (items.length === 0) {
+                        const item = document.createElement("li")
+                        item.className = "text-on-surface-variant"
+                        item.textContent = empty
+                        list.appendChild(item)
+                    }
+                    for (const x of items) list.appendChild(make(x))
+                }
+                fill($("on-now"), live, x => row(x, "ends in " + span(x.end - now) + " (" + utc(x.end) + " UTC)", false), "Nothing with an end date is on at the server's date.")
+                fill($("on-next"), next, x => row(x, "starts in " + span(x.start - now) + " (" + utc(x.start) + " UTC)", true), "Nothing starts in the next 7 days.")
+                const hasNext = all.some(x => x.start > now)
+                $("jump-next").disabled = busy || !hasNext
+                $("jump-next-note").hidden = hasNext
+            }
+
+            async function loadClock() {
+                const response = await fetch("/api/server/clock")
+                if (!response.ok) throw new Error(response.statusText)
+                clock = await response.json()
+                clock.loadedAt = Date.now()
+                $("clock-note").textContent = clock.ticking
+                    ? "The server's clock ticks like a real one from the date it's set to."
+                    : "The server's clock is frozen. Set SERVER_TIME_TICKS=\"true\" in the .env file and restart to make it tick."
+                showClock()
+            }
+
+            async function loadEvents() {
+                try {
+                    const response = await fetch("/api/server/events")
+                    if (!response.ok) throw new Error(response.statusText)
+                    events = (await response.json()).events
+                    $("whats-on-message").textContent = ""
+                    renderLists()
+                } catch (error) {
+                    $("whats-on-message").textContent = "Could not load the events: " + error.message
+                }
+            }
+
+            function setBusy(value) {
+                busy = value
+                for (const id of ["jump-day", "jump-week", "jump-next", "reset-time", "match-real-time"]) $(id).disabled = value
+                $("jump-undo").disabled = value || sessionStorage.getItem("undoTime") === null
+                if (!value) renderLists()
+            }
+
+            // sets the server's date (UTC ms); remembers the one before for Undo
+            async function setServerTime(ms, done, remember = true) {
+                if (busy) return
+                setBusy(true)
+                $("time-message").textContent = "Setting the server's date..."
+                try {
+                    const before = serverNow()
+                    const response = await fetch("/api/server/time?time=" + encodeURIComponent(forInput(ms)))
+                    if (!response.ok) throw new Error((await response.json().catch(() => ({}))).message || response.statusText)
+                    if (remember && !isNaN(before)) sessionStorage.setItem("undoTime", String(before))
+                    await loadClock()
+                    $("time").value = forInput(serverNow())
+                    $("time-message").textContent = done + " Close and reopen the game to get the new date (wait a minute if it says the update is being rebuilt)."
+                } catch (error) {
+                    $("time-message").textContent = "Error: " + error.message
+                } finally {
+                    setBusy(false)
+                }
+            }
+            const jumpTo = (ms, what) => setServerTime(ms, "Moved to " + what + ": " + utc(ms) + " UTC.")
+
+            $("set-time").addEventListener("submit", (event) => {
+                event.preventDefault()
+                const ms = Date.parse($("time").value + "Z")
+                if (isNaN(ms)) { $("time-message").textContent = "Pick a date and time."; return }
+                setServerTime(ms, "Set to " + utc(ms) + " UTC.")
+            })
+            $("next-day").addEventListener("click", async () => {
+                const button = $("next-day"), message = $("next-day-message")
+                button.disabled = true
+                message.textContent = "Working..."
+                try {
+                    const response = await fetch("/api/server/nextDay", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })
+                    const reply = await response.json().catch(() => ({}))
+                    if (!response.ok) throw new Error(reply.message || response.statusText)
+                    message.textContent = reply.message
+                } catch (error) {
+                    message.textContent = "Error: " + error.message
+                } finally {
+                    button.disabled = false
+                }
+            })
+            $("jump-day").addEventListener("click", () => jumpTo(serverNow() + DAY, "one day later"))
+            $("jump-week").addEventListener("click", () => jumpTo(serverNow() + 7 * DAY, "one week later"))
+            $("jump-next").addEventListener("click", () => {
+                const now = serverNow()
+                const next = listed().filter(x => x.start > now).sort((a, b) => a.start - b.start)[0]
+                if (next) jumpTo(next.start, "the start of " + next.event.name)
+            })
+            $("jump-undo").addEventListener("click", () => {
+                const ms = Number(sessionStorage.getItem("undoTime"))
+                if (!ms) return
+                sessionStorage.removeItem("undoTime")
+                setServerTime(ms, "Back to " + utc(ms) + " UTC.", false)
+            })
+            $("reset-time").addEventListener("click", async () => {
+                if (busy) return
+                setBusy(true)
+                try {
+                    await fetch("/api/server/resetTime")
+                    sessionStorage.removeItem("undoTime")
+                    await loadClock()
+                    $("time").value = forInput(serverNow())
+                    $("time-message").textContent = "Back to the real time. Close and reopen the game to get it."
+                } catch (error) {
+                    $("time-message").textContent = "Error: " + error.message
+                } finally {
+                    setBusy(false)
+                }
+            })
+            $("match-real-time").addEventListener("click", async () => {
+                if (busy) return
+                setBusy(true)
+                try {
+                    const response = await fetch("/api/server/time/match-real", { method: "POST" })
+                    if (!response.ok) throw new Error((await response.json().catch(() => ({}))).message || response.statusText)
+                    await loadClock()
+                    $("time").value = forInput(serverNow())
+                    $("time-message").textContent = "The server's time of day now follows the real clock, on the same date."
+                } catch (error) {
+                    $("time-message").textContent = "Error: " + error.message
+                } finally {
+                    setBusy(false)
+                }
+            })
+
+            loadClock().catch(error => { $("server-now").textContent = "Could not load: " + error.message })
+            loadEvents()
+            $("jump-undo").disabled = sessionStorage.getItem("undoTime") === null
+            setInterval(showClock, 1000)
+            setInterval(renderLists, 60000)
+            setInterval(() => loadClock().catch(() => { }), 30000)
+            setInterval(loadEvents, 120000)
+        })()
+    </script>
+    <script src="/public/js/sidebar-status.js" defer></script>
+</body>
+
+</html>

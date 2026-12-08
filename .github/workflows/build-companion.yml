@@ -1,0 +1,82 @@
+name: Build StarPoint Companion APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-companion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK 36 & NDK 27
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-36" \
+            "build-tools;36.1.0" \
+            "ndk;27.3.13750724"
+
+      - name: Download nodejs-mobile Android 24.20.0
+        run: |
+          mkdir -p /tmp/nodejs-mobile
+          curl -sL "https://github.com/digidem/nodejs-mobile/releases/download/v24.20.0-0/nodejs-mobile-android-24.20.0-0.zip" -o /tmp/nodejs-mobile.zip
+          unzip -q /tmp/nodejs-mobile.zip -d /tmp/nodejs-mobile
+          ls -la /tmp/nodejs-mobile
+
+      - name: Build server and stage for Companion
+        run: |
+          npm ci --ignore-scripts
+          npx tsc -p .
+          npm run css
+          node companion/tools/stage-server.cjs
+
+      - name: Configure companion/local.properties
+        run: |
+          cat <<EOF > companion/local.properties
+          sdk.dir=$ANDROID_HOME
+          nodejs.mobile.dir=/tmp/nodejs-mobile
+          EOF
+
+      - name: Build Companion APKs with Gradle
+        working-directory: companion
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Collect APKs
+        run: |
+          mkdir -p dist
+          find companion/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist/ \;
+          ls -lh dist/
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: companion-v1.0.${{ github.run_number }}
+          name: GlobalPoint StarPoint Companion v1.0.${{ github.run_number }}
+          body: |
+            Automated Gradle + NDK APK build of **StarPoint Companion (GlobalPoint)** with built-in **GitHub CDN Downloader (`dennis96292/.cdn`)** and embedded Node.js 24 server (`127.0.0.1:8000` — no PC, no WireGuard, no mitmproxy required).
+            - Use `app-arm64-v8a-debug.apk` for Android phones.
+            - Use `app-x86_64-debug.apk` for PC Android emulators.
+          files: dist/*.apk
+          prerelease: false

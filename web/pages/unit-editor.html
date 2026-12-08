@@ -1,0 +1,1698 @@
+<!doctype html>
+<html>
+
+<head>
+    <script src="/public/js/i18n.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/public/tailwind.css">
+    <title>Starpoint · Unit editor</title>
+    <!-- a dropdown sizes to its longest option; keep it within the screen on phones -->
+    <style>select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }</style>
+</head>
+
+<body
+    class="bg-background text-on-surface relative mt-16 m-auto max-w-screen-2xl min-h-screen box-border flex flex-col items-start px-3 pb-3">
+    <header class="flex gap-3 items-center md:justify-start justify-center mb-3 w-full">
+        <img src="/public/img/logo.png" class="w-9 h-9">
+        <h1 class="text-4xl mt-4 font-black mb-4 text-on-background">Starpoint</h1>
+    </header>
+    <div class="md:grid md:grid-cols-sidebar flex flex-col gap-5 w-full h-fit">
+        <nav class="px-3 py-5 gap-3 flex flex-col bg-surface-container-low rounded-3xl h-fit w-full">
+            <a href="/"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path
+                        d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Zm80-400h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z" />
+                </svg>
+                Overview
+            </a>
+            <a href="/settings" data-nav="settings"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M370-80l-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm70-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z" />
+                </svg>
+                Game settings
+            </a>
+            <a href="/events" data-nav="events"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path
+                        d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-160 0q-17 0-28.5-11.5T280-440q0-17 11.5-28.5T320-480q17 0 28.5 11.5T360-440q0 17-11.5 28.5T320-400Zm320 0q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-160 0q-17 0-28.5-11.5T280-280q0-17 11.5-28.5T320-320q17 0 28.5 11.5T360-280q0 17-11.5 28.5T320-240Zm320 0q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z" />
+                </svg>
+                Events
+            </a>
+            <a href="/summons" data-nav="summons"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M480-80 371-371 80-480l291-109 109-291 109 291 291 109-291 109L480-80Z" />
+                </svg>
+                Summons
+            </a>
+            <a href="/campaigns" data-nav="campaigns"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M160-280v80h640v-80H160Zm0-440h88q-5-9-6.5-19t-1.5-21q0-50 35-85t85-35q30 0 55.5 15.5T460-826l20 26 20-26q18-24 44-39t56-15q50 0 85 35t35 85q0 11-1.5 21t-6.5 19h88q33 0 56.5 23.5T880-640v440q0 33-23.5 56.5T800-120H160q-33 0-56.5-23.5T80-200v-440q0-33 23.5-56.5T160-720Zm0 320h640v-240H596l84 114-64 46-136-184-136 184-64-46 82-114H160v240Zm200-320q17 0 28.5-11.5T400-760q0-17-11.5-28.5T360-800q-17 0-28.5 11.5T320-760q0 17 11.5 28.5T360-720Zm240 0q17 0 28.5-11.5T640-760q0-17-11.5-28.5T600-800q-17 0-28.5 11.5T560-760q0 17 11.5 28.5T600-720Z" />
+                </svg>
+                Campaigns
+            </a>
+            <a href="/news" data-nav="news"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M160-120q-33 0-56.5-23.5T80-200v-560q0-33 23.5-56.5T160-840h640q33 0 56.5 23.5T880-760v560q0 33-23.5 56.5T800-120H160Zm0-80h640v-560H160v560Zm80-80h480v-80H240v80Zm0-160h160v-240H240v240Zm240 0h240v-80H480v80Zm0-160h240v-80H480v80ZM160-200v-560 560Z" />
+                </svg>
+                News
+            </a>
+            <a href="/mail" data-nav="mail"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z" />
+                </svg>
+                Mail
+            </a>
+            <a href="/player"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path
+                        d="M40-160v-112q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v112H40Zm720 0v-120q0-44-24.5-84.5T666-434q51 6 96 20.5t84 35.5q36 20 55 44.5t19 53.5v120H760ZM360-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm400-160q0 66-47 113t-113 47q-11 0-28-2.5t-28-5.5q27-32 41.5-71t14.5-81q0-42-14.5-81T544-792q14-5 28-6.5t28-1.5q66 0 113 47t47 113ZM120-240h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0 320Zm0-400Z" />
+                </svg>
+                Players
+            </a>
+            <a href="/unit-editor" data-nav="unit-editor"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z" />
+                </svg>
+                Unit editor
+            </a>
+            <a href="https://github.com/NekoWeeb19/globalpoint"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path
+                        d="M320-240 80-480l240-240 57 57-184 184 183 183-56 56Zm320 0-57-57 184-184-183-183 56-56 240 240-240 240Z" />
+                </svg>
+                Source Code
+            </a>
+            <a href="https://github.com/Duosion/starpoint"
+                class="px-5 text-sm text-on-surface-variant hover:underline">Based on StarPoint</a>
+        </nav>
+        <article class="w-full flex flex-col gap-5 min-w-0">
+            <section class="flex flex-col p-5 border border-outline-variant rounded-3xl w-full gap-3">
+                <h3 class="text-xl text-on-background font-semibold">Unit editor</h3>
+                <p class="text-on-surface-variant">Change what a unit's or an armament's abilities do and its numbers. Saving writes a change file and rebuilds the CN game update; close and reopen the game to get it. Reset gives the game's own kit back. No unit ids change, so saves are never at risk.</p>
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="What to edit">
+                    <button type="button" role="tab" data-mode="unit" class="px-4 py-2 rounded-full">Units</button>
+                    <button type="button" role="tab" data-mode="armament" class="px-4 py-2 rounded-full">Armaments</button>
+                </div>
+                <div class="flex flex-wrap gap-3 items-center">
+                    <label for="unit-search" id="search-label" class="text-on-surface-variant">Unit</label>
+                    <input id="unit-search" list="unit-list" placeholder="Name or id" autocomplete="off"
+                        class="px-4 py-2 rounded-full border border-outline-variant bg-surface text-on-surface min-w-[260px]">
+                    <datalist id="unit-list"></datalist>
+                    <label class="flex gap-2 items-center text-on-surface-variant ml-auto">Mode
+                        <select id="check-mode" class="px-3 py-1 rounded-lg border border-outline-variant bg-surface text-on-surface">
+                            <option value="default">Default</option>
+                            <option value="advanced">Advanced</option>
+                            <option value="unrestricted">Unrestricted</option>
+                        </select>
+                    </label>
+                    <button type="button" id="lang" class="px-3 py-1 rounded-full border border-outline-variant text-on-surface" title="Language / 语言">中文</button>
+                </div>
+                <p id="mode-note" class="text-sm text-on-surface-variant"></p>
+                <p id="load-status" class="text-sm text-on-surface-variant" role="status">Loading the game's tables...</p>
+                <details id="kits" class="text-sm">
+                    <summary class="text-on-surface cursor-pointer">Edited units and kits (download, share, import)</summary>
+                    <div class="flex flex-col gap-2 mt-3">
+                        <p class="text-on-surface-variant">Every unit this page changed. A download is one file with the chosen units' changes: send it to someone, and they import it here (or put it in their custom units folder's <code>changes</code>). Custom units' changes are in their own files and aren't listed.</p>
+                        <ul id="kit-list" class="flex flex-col gap-1"></ul>
+                        <div class="flex flex-wrap gap-2 items-center">
+                            <button type="button" id="kit-download-selected" class="px-3 py-1 rounded-full border border-outline-variant text-on-surface">Download selected</button>
+                            <button type="button" id="kit-download-all" class="px-3 py-1 rounded-full border border-outline-variant text-on-surface">Download all</button>
+                            <label class="px-3 py-1 rounded-full border border-outline-variant text-on-surface cursor-pointer">Import a kit file<input type="file" id="kit-upload" accept=".json,application/json" class="hidden"></label>
+                        </div>
+                        <p id="kit-message" class="text-on-surface-variant" role="status"></p>
+                    </div>
+                </details>
+            </section>
+
+            <section id="unit-head" class="hidden flex-col p-5 border border-outline-variant rounded-3xl w-full gap-3">
+                <div class="flex flex-wrap gap-3 items-baseline">
+                    <h3 id="unit-name" class="text-2xl text-on-background font-semibold"></h3>
+                    <span id="unit-info" class="text-on-surface-variant"></span>
+                </div>
+                <ul id="unit-notes" class="flex flex-col gap-1 text-sm text-on-surface-variant"></ul>
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Editor tabs">
+                    <button type="button" role="tab" data-tab="abilities" class="px-4 py-2 rounded-full">Abilities</button>
+                    <button type="button" role="tab" data-tab="numbers" class="px-4 py-2 rounded-full">Numbers</button>
+                    <button type="button" role="tab" data-tab="details" class="px-4 py-2 rounded-full">Details</button>
+                    <button type="button" role="tab" data-tab="skill" class="px-4 py-2 rounded-full">Skill</button>
+                </div>
+            </section>
+
+            <div id="tab-abilities" class="hidden flex-col gap-5 w-full"></div>
+            <div id="tab-numbers" class="hidden flex-col gap-5 w-full"></div>
+            <div id="tab-details" class="hidden flex-col gap-5 w-full"></div>
+            <div id="tab-skill" class="hidden flex-col gap-5 w-full"></div>
+
+            <section id="copy-panel" class="hidden flex-col p-5 border border-primary rounded-3xl w-full gap-3">
+                <div class="flex flex-wrap gap-3 items-center">
+                    <h3 class="text-lg text-on-background font-semibold">Copy a line</h3>
+                    <span id="copy-target" class="text-on-surface-variant"></span>
+                    <button type="button" id="copy-close" class="ml-auto px-4 py-2 rounded-full border border-outline-variant">Close</button>
+                </div>
+                <div class="flex flex-wrap gap-3 items-center">
+                    <label for="copy-search" class="text-on-surface-variant">From unit</label>
+                    <input id="copy-search" list="unit-list" placeholder="Name or id" autocomplete="off"
+                        class="px-4 py-2 rounded-full border border-outline-variant bg-surface text-on-surface min-w-[260px]">
+                </div>
+                <ul id="copy-lines" class="flex flex-col gap-2"></ul>
+            </section>
+
+            <section id="save-bar" class="hidden sticky bottom-3 flex-col p-5 border border-outline-variant rounded-3xl w-full gap-3 bg-background">
+                <div class="flex flex-wrap gap-3">
+                    <button type="button" id="save"
+                        class="text-base bg-primary text-on-primary h-[40px] px-[24px] rounded-full flex items-center justify-center disabled:opacity-40 disabled:pointer-events-none">Save</button>
+                    <button type="button" id="undo"
+                        class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full disabled:opacity-40 disabled:pointer-events-none">Undo changes</button>
+                    <button type="button" id="reset"
+                        class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full disabled:opacity-40 disabled:pointer-events-none">Reset unit to game</button>
+                </div>
+                <p id="message" class="text-sm text-on-surface-variant" role="status"></p>
+            </section>
+        </article>
+    </div>
+
+    <script src="/public/js/unit-editor-zh.js"></script>
+    <script>
+        (function () {
+            const $ = (id) => document.getElementById(id)
+            for (const link of document.querySelectorAll("[data-nav]")) {
+                if (link.dataset.nav !== "unit-editor") continue
+                link.className = "px-5 py-3 flex gap-3 items-center bg-primary rounded-full w-full font-bold text-on-primary text-lg"
+                link.querySelector("svg").setAttribute("class", "fill-on-primary")
+            }
+            const api = (url, body) => fetch("/api/unit-editor" + url, body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+                .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok && !j.check) throw new Error(j.message || r.statusText); return j })
+            const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e }
+            const INPUT = "px-3 py-1 rounded-lg border border-outline-variant bg-surface text-on-surface"
+            const BTN = "px-3 py-1 rounded-full border border-outline-variant text-on-surface text-sm hover:bg-surface-container-high"
+
+            let D = null, units = [], unit = null, edit = null, saved = null, tab = "abilities", checkTimer = null, lastCheck = null
+            // Default: only what CN's units use, in their combinations. Advanced: CN's own conditions, triggers, "who" and effects
+            // in any combination. Unrestricted: everything the game can read. (Remembered in this browser.)
+            const MODE_NOTES = {
+                default: "Default: only the conditions, triggers and effects CN's own units use, in the combinations they use.",
+                advanced: "Advanced: CN's own conditions, triggers, \"who\" and effects in any combination. A combination CN's units never use gets a note.",
+                unrestricted: "Unrestricted: also the conditions, triggers and effects CN never uses. Those are untested: they may not work or crash the game.",
+            }
+            const prefs = { get: (k) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch { } } }
+
+            // ---- 中文: the page in Chinese (web/public/js/unit-editor-zh.js), remembered in this browser ----
+            // Text is written in English as before; in Chinese every text node, placeholder, title and option label the
+            // page shows is swapped for its Chinese when the table has it. Typed values (inputs, text areas) never change.
+            const Z = window.UNIT_EDITOR_ZH
+            // with no choice made here, it follows the dashboard's language (web/public/js/i18n.js)
+            const ZH = () => Boolean(Z) && (prefs.get("unit-editor-lang") ?? (window.dashboardLanguage === "zh" ? "zh" : "en")) === "zh"
+            function tr(s) {
+                if (!ZH() || typeof s !== "string") return s
+                const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/), core = m[2]
+                if (!/[A-Za-z]/.test(core)) return s
+                // a code option's tags: " [ClientName]" (two codes with the same words) and " (untested)" (CN never
+                // uses it): the words are translated, the client's name stays, the note turns Chinese
+                const tags = /^(.+?)( \[[A-Za-z0-9_]+\])?( \(untested\))?$/.exec(core)
+                if (tags && (tags[2] || tags[3])) {
+                    const words = tr(tags[1])
+                    if (words !== tags[1]) return m[1] + words + (tags[2] ?? "") + (tags[3] ? " " + (Z.exact["(untested)"] ?? "(untested)") : "") + m[3]
+                }
+                let out = Z.exact[core]
+                if (out === undefined) for (const [re, to] of Z.patterns) {
+                    const x = core.match(re)
+                    // a function pattern may give undefined: not this one, try the next
+                    if (x) { out = typeof to === "function" ? to(x, tr) : core.replace(re, to); if (out !== undefined) break }
+                }
+                return out === undefined ? s : m[1] + out + m[3]
+            }
+            const SKIP = new Set(["SCRIPT", "STYLE", "TEXTAREA", "CODE", "INPUT"])
+            function trNode(n) {
+                if (n.nodeType === 3) {
+                    if (!n.parentNode || SKIP.has(n.parentNode.nodeName) || n.parentNode.closest?.("[data-no-tr]")) return
+                    const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v
+                    return
+                }
+                if (n.nodeType !== 1 || SKIP.has(n.nodeName) && n.nodeName !== "INPUT" || n.closest("[data-no-tr]")) return
+                for (const a of ["placeholder", "title", "aria-label", "label"]) if (n.hasAttribute(a)) { const v = n.getAttribute(a), w = tr(v); if (w !== v) n.setAttribute(a, w) }
+                if (n.nodeName !== "INPUT") for (const c of [...n.childNodes]) trNode(c)
+            }
+            if (ZH()) {
+                document.documentElement.lang = "zh-CN"
+                document.title = tr(document.title)
+                trNode(document.body)
+                new MutationObserver((ms) => { for (const m of ms) { if (m.type === "characterData") trNode(m.target); else if (m.type === "attributes") trNode(m.target); else for (const n of m.addedNodes) trNode(n) } })
+                    .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "title", "aria-label", "label"] })
+                const ask = window.confirm.bind(window), tell = window.alert.bind(window)
+                window.confirm = (m) => ask(tr(m)); window.alert = (m) => tell(tr(m))
+            }
+            $("lang").textContent = ZH() ? "English" : "中文"
+            $("lang").onclick = () => {
+                if (edit && dirty() && !confirm("Leave without saving?")) return
+                prefs.set("unit-editor-lang", ZH() ? "en" : "zh"); location.reload()
+            }
+            const checkMode = () => $("check-mode").value
+            const unrestricted = () => checkMode() === "unrestricted"
+            $("check-mode").value = MODE_NOTES[prefs.get("unit-editor-mode")] ? prefs.get("unit-editor-mode") : "default"
+            $("mode-note").textContent = MODE_NOTES[checkMode()]
+            // the editor's own sentence for a line the game's wording can't cover yet (In game boxes)
+            let editorWording = prefs.get("unit-editor-own-wording") === "1"
+
+            // ---- values: raw column text <-> what people read ----
+            const HP_CODES = { condition: ["8", "9", "205"], whileTrigger: ["0", "1", "227"], whenTrigger: ["25"] }
+            function unitOf(field, part, code) {
+                if (field === "strength" || field === "strength2")
+                    return (D.words.percentEffects[part] ?? []).includes(code) ? { div: 1000, suffix: "%" }
+                        : D.words.scaledEffects[part]?.[code] ? { div: 100000, suffix: D.words.scaledEffects[part][code] } : { div: 1, suffix: " (game value)" }
+                if (field === "frame") return { div: 6000000, suffix: "s" }
+                if (field === "threshold" || field === "start_threshold" || field === "threshold2") {
+                    if ((HP_CODES[part] ?? []).includes(code)) return { div: 1000, suffix: "% HP" }
+                    // time triggers (every X seconds, keeps a buff for X, Fever lasts X) count frames: 60 a second
+                    if (part === "whenTrigger" && /^(ElapsedTime|ConditionKeepFrame|FeverFrame)/.test(D.parts[part][code]?.client ?? "")) return { div: 6000000, suffix: " s" }
+                    return { div: 100000, suffix: "" }
+                }
+                return { div: 1, suffix: "" }
+            }
+            const show = (raw, u) => raw === "" || raw === undefined ? "" : String(Math.round(Number(raw) / u.div * 1000) / 1000)
+            const store = (text, u) => text === "" ? "" : String(Math.round(Number(text) * u.div))
+            const groupName = (g) => D.words.groups[g] ?? g, groupNameEn = groupName
+
+            // ---- line layout ----
+            const KIND = { when: "0", while: "1", start: "2" }
+            const parts = (c) => c[5] === "1"
+                ? { trig: "whileTrigger", who: "whileWho", eff: "whileEffect", trigAt: 97, trigBlock: [85, 109], effAt: 109, effBlock: [109, 126] }
+                : { trig: "whenTrigger", who: "whenWho", eff: "whenEffect", trigAt: 27, trigBlock: [27, 47], effAt: 47, effBlock: [47, 85] }
+            const codeName = (part, code) => D.parts[part][code]?.name ?? `#${code}`, codeNameEn = codeName
+            const usedList = (part) => D.used[part] ?? []
+            // a line's summary; in Chinese the code names come from the 中文 table and the joining words are Chinese
+            const SW = () => ZH()
+                ? { if: "仅当", and: "，", colon: "：", start: "战斗开始时", while: "持续：", when: "触发：", every: (n) => `（每 ${n} 次）`, for: " 作用于 ", stacks: (n) => `，最多 ${n} 层`, resonates: (n, g) => `队伍中有 ${n} 名以上${g}属性角色（${g}共鸣）` }
+                : { if: "if ", and: ", ", colon: ": ", start: "at battle start", while: "while ", when: "when ", every: (n) => ` (every ${n})`, for: " for ", stacks: (n) => `, up to ${n} stacks`, resonates: (n, g) => `${n}+ ${g} units in the party (${g} resonates)` }
+            function sentence(c) {
+                const p = parts(c), bits = [], w = SW()
+                const codeName = (part, code) => tr(codeNameEn(part, code)), groupName = (g) => tr(groupNameEn(g))
+                for (const at of D.blocks.condition) {
+                    const code = c[at]
+                    if (!code || code === "0") continue
+                    const f = D.parts.condition[code]?.fields ?? {}
+                    let s = codeName("condition", code)
+                    if (f.character_groups && c[f.character_groups.cols[0]]) {
+                        const g = groupName(c[f.character_groups.cols[0]])
+                        s = /\bX\b/.test(s) && !f.threshold ? s.replace(/(element )?\bX\b/, g) : s.replace(/\ban element\b/, g) === s ? `${s} (${g})` : s.replace(/\ban element\b/, g)
+                    }
+                    if (code === "2" && f.threshold && f.character_groups) {
+                        const g = groupName(c[f.character_groups.cols[0]]), n = show(c[f.threshold.cols[0]], unitOf("threshold", "condition", code))
+                        s = w.resonates(n, g)
+                    } else if (f.threshold) { const u = unitOf("threshold", "condition", code); s += ` [${show(c[f.threshold.cols[0]], u)}${u.suffix}]` }
+                    bits.push(w.if + s)
+                }
+                let s = bits.length ? bits.join(w.and) + w.colon : ""
+                if (c[5] === "2") s += w.start
+                else {
+                    const tf = D.parts[p.trig][c[p.trigAt]]?.fields ?? {}
+                    s += (c[5] === "1" ? w.while : w.when)
+                    if (tf.trigger_puller) s += codeName(p.who, c[tf.trigger_puller.cols[0]]) + w.colon
+                    let tn = codeName(p.trig, c[p.trigAt])
+                    if (tf.character_groups && c[tf.character_groups.cols[0]] && c[tf.character_groups.cols[0]] !== "(None)") {
+                        const g = groupName(c[tf.character_groups.cols[0]])
+                        tn = /\bX\b/.test(tn) ? tn.replace(/(element )?\bX\b/, g) : `${tn} (${g})`
+                    }
+                    s += tn
+                    if (tf.threshold && c[tf.threshold.cols[0]] !== "") {
+                        const u = unitOf("threshold", p.trig, c[p.trigAt])
+                        const n = pairText(c, tf.threshold.cols, u)
+                        if (u.suffix === " s") s += ` (${n})`
+                        else if (u.suffix) s += ` [${n}]`
+                        else if (c[5] === "1") s += ` (N = ${n})`
+                        else if (n !== "1") s += w.every(n)
+                    }
+                }
+                const ef = D.parts[p.eff][c[p.effAt]]?.fields ?? {}
+                s += " → " + codeName(p.eff, c[p.effAt])
+                if (ef.strength) s += " " + pairText(c, ef.strength.cols, unitOf("strength", p.eff, c[p.effAt]))
+                if (ef.target) s += w.for + codeName("target", c[ef.target.cols[0]]) + (ef.target.cols[1] !== undefined && c[ef.target.cols[1]] && c[ef.target.cols[1]] !== "(None)" ? ` (${groupName(c[ef.target.cols[1]])})` : "")
+                if (ef.frame && c[ef.frame.cols[0]] !== "") s += ", " + pairText(c, ef.frame.cols, unitOf("frame"))
+                if (ef.max_accumulation && /^d+$/.test(c[ef.max_accumulation.cols[0]])) s += w.stacks(c[ef.max_accumulation.cols[0]])
+                return ZH() ? s.replace(/ \(game value\)/g, "（游戏数值）") : s
+            }
+            function pairText(c, cols, u) {
+                const a = show(c[cols[0]], u), b = show(c[cols[1]], u)
+                return (a === b ? a : `${a} → ${b}`) + u.suffix
+            }
+            // a block from the most common CN line with that code (blank when CN never uses it)
+            function applyTemplate(c, part, code, from, to) {
+                const t = D.templates[`${part}:${code}`]
+                for (let i = from; i < to; i++) c[i] = t ? (t[i - from] ?? "") : ""
+                c[from === 27 || from === 85 ? (from === 27 ? 27 : 97) : from] = code
+            }
+            function newLine(ability, kind) {
+                const c = Array(126).fill("")
+                const first = ability.lines[0] ?? ability.game[0]
+                for (let i = 0; i < 5; i++) c[i] = first?.[i] ?? ""
+                for (const at of D.blocks.condition) c[at] = "0"
+                c[5] = kind
+                if (kind === "1") { applyTemplate(c, "whileTrigger", "4", 85, 109); applyTemplate(c, "whileEffect", "0", 109, 126) }
+                else { applyTemplate(c, "whenTrigger", "0", 27, 47); applyTemplate(c, "whenEffect", "32", 47, 85) }
+                return c
+            }
+
+            // ---- what's edited: units or armaments (same editor; an armament's abilities are its slots, "Effect N") ----
+            let mode = new URLSearchParams(location.search).has("armament") ? "armament" : "unit"
+            const A = () => mode === "armament"
+            const EP = {
+                list: () => A() ? "/armaments" : "/units", one: (id) => (A() ? "/armament/" : "/unit/") + id,
+                lines: (id) => (A() ? "/armament-lines/" : "/lines/") + id, kits: () => A() ? "/armament-kits" : "/kits",
+            }
+            // CN's own name and title are in every label, so either language finds a unit; in Chinese they come first
+            const label = (u) => {
+                const cn = [u.cnName, u.cnTitle].filter(Boolean).join(" "), en = A() ? u.name : `${u.name} — ${u.title}`
+                if (!cn) return `${en} (${u.id})`
+                return ZH() ? `${A() ? u.cnName : `${u.cnName} — ${u.cnTitle}`} · ${en} (${u.id})` : `${en} · ${cn} (${u.id})`
+            }
+            const LIMIT = () => A() ? 3 : D.maxLines // versions per effect / lines per ability
+            function fillList() {
+                $("unit-list").innerHTML = ""
+                for (const u of units) { const o = el("option"); o.value = label(u); $("unit-list").appendChild(o) }
+                $("search-label").textContent = A() ? "Armament" : "Unit"
+                $("reset").textContent = A() ? "Reset armament to game" : "Reset unit to game"
+                $("load-status").textContent = A() ? `${units.length} armaments.` : `${units.length} units. Lists come from ${D.lines} ability, leader and armament lines of CN's.`
+                for (const b of document.querySelectorAll("[data-mode]")) {
+                    const on = b.dataset.mode === mode
+                    b.className = "px-4 py-2 rounded-full " + (on ? "bg-primary text-on-primary font-bold" : "bg-surface-container-high text-on-surface")
+                    b.setAttribute("aria-selected", String(on))
+                }
+            }
+            for (const b of document.querySelectorAll("[data-mode]")) b.onclick = () => {
+                if (b.dataset.mode === mode) return
+                if (edit && dirty() && !confirm("Leave without saving?")) return
+                mode = b.dataset.mode; unit = null; edit = null; saved = null; tab = "abilities"
+                for (const id of ["unit-head", "save-bar"]) $(id).classList.replace("flex", "hidden")
+                for (const id of ["tab-abilities", "tab-numbers", "tab-details", "tab-skill"]) $(id).className = "hidden"
+                $("unit-search").value = ""; $("message").textContent = ""
+                history.replaceState(null, "", "/unit-editor" + (A() ? "?armament" : ""))
+                api(EP.list()).then((list) => { units = list; fillList(); renderKits() })
+            }
+
+            // ---- loading ----
+            Promise.all([api("/data"), api(EP.list())]).then(([data, list]) => {
+                D = data; units = list
+                fillList()
+                renderKits()
+                const q = new URLSearchParams(location.search), want = q.get("armament") || q.get("id")
+                if (want) loadUnit(want)
+            }).catch((e) => { $("load-status").textContent = "Couldn't load the game's tables: " + e.message })
+
+            // ---- kits: the units this page changed, to download (one file) and import ----
+            function refreshKits() { return api(EP.list()).then((list) => { units = list; renderKits() }) }
+            function renderKits() {
+                const list = $("kit-list"); list.innerHTML = ""
+                const edited = units.filter((u) => u.edited)
+                if (!edited.length) list.appendChild(el("li", "text-on-surface-variant", A() ? "No armaments changed yet." : "No units changed yet."))
+                for (const u of edited) {
+                    const li = el("li", "flex flex-wrap gap-2 items-center")
+                    const box = el("input"); box.type = "checkbox"; box.value = u.id; box.setAttribute("aria-label", `Select ${u.name}`)
+                    const open = el("button", "text-primary underline", label(u)); open.type = "button"
+                    open.onclick = () => loadUnit(u.id)
+                    const one = el("a", "px-2 rounded-full border border-outline-variant text-on-surface", "Download"); one.href = `/api/unit-editor${EP.kits()}?ids=${u.id}`
+                    li.append(box, open, one); list.appendChild(li)
+                }
+                $("kit-download-all").disabled = !edited.length
+            }
+            $("kit-download-selected").onclick = () => {
+                const ids = [...document.querySelectorAll("#kit-list input:checked")].map((b) => b.value)
+                if (!ids.length) { $("kit-message").textContent = "Tick the units to download first."; return }
+                $("kit-message").textContent = ""
+                location.href = "/api/unit-editor" + EP.kits() + "?ids=" + ids.join(",")
+            }
+            $("kit-download-all").onclick = () => { location.href = "/api/unit-editor" + EP.kits() }
+            // a picked file as JSON: a byte-order mark or UTF-16 (Windows editors) is fine; null and a short reason when it isn't JSON
+            async function readJsonFile(file) {
+                const bytes = new Uint8Array(await file.arrayBuffer())
+                if (bytes.length === 0) return { error: "the file is empty (0 bytes)" }
+                const utf16 = (bytes[0] === 0xff && bytes[1] === 0xfe) || (bytes.length > 1 && bytes[1] === 0 && bytes[0] !== 0) ? "utf-16le"
+                    : (bytes[0] === 0xfe && bytes[1] === 0xff) || (bytes.length > 1 && bytes[0] === 0 && bytes[1] !== 0) ? "utf-16be" : "utf-8"
+                const text = new TextDecoder(utf16).decode(bytes).replace(/^\uFEFF/, "").trim()
+                try { return { data: JSON.parse(text) } } catch { return { error: `it starts with "${text.slice(0, 30).replace(/[^\x20-\x7e]/g, "?")}"` } }
+            }
+            $("kit-upload").onchange = async () => {
+                const file = $("kit-upload").files[0]; if (!file) return
+                let data
+                const read = await readJsonFile(file)
+                if (read.error) { $("kit-message").textContent = `That file isn't a kit file (not JSON: ${read.error}).`; $("kit-upload").value = ""; return }
+                data = read.data
+                const r = await api(EP.kits(), data).catch((e) => ({ imported: [], refused: [{ id: "", why: e.message }] }))
+                const name = (id) => (units.find((u) => u.id === id)?.name ?? id)
+                $("kit-message").textContent = (r.imported.length ? `Imported: ${r.imported.map(name).join(", ")}. The CN game update is rebuilding. ` : "Nothing imported. ")
+                    + r.refused.map((x) => `${x.id ? name(x.id) + ": " : ""}${x.why}`).join("; ")
+                $("kit-upload").value = ""
+                await refreshKits()
+                if (unit && r.imported.includes(unit.id)) loadUnit(unit.id, true)
+            }
+
+            const idFrom = (text) => (text.match(/\((\d+)\)\s*$/) ?? text.match(/^\s*(\d{6,7})\s*$/) ?? [])[1]
+            $("unit-search").addEventListener("change", () => { const id = idFrom($("unit-search").value); if (id) loadUnit(id) })
+            $("check-mode").addEventListener("change", () => { prefs.set("unit-editor-mode", checkMode()); $("mode-note").textContent = MODE_NOTES[checkMode()]; if (unit) { render(); scheduleCheck() } })
+
+            function loadUnit(id, force) {
+                if (!force && edit && dirty() && !confirm("Leave this unit without saving?")) return
+                if (!force) $("message").textContent = ""
+                api(EP.one(id)).then((u) => {
+                    unit = u
+                    edit = { abilities: u.abilities.map((a) => ({ key: a.key, slot: a.slot, lines: a.lines.map((l) => [...l]), game: a.game })),
+                        leader: u.leader ? { key: u.leader.key, name: u.leader.name, lines: u.leader.lines.map((l) => [...l]), game: u.leader.game } : null,
+                        stats: u.stats.map((s) => ({ ...s })), skills: u.skills.map((s) => ({ ...s })), details: { ...u.details } }
+                    saved = JSON.stringify(payload())
+                    history.replaceState(null, "", "/unit-editor" + (A() ? "?armament=" : "?id=") + u.id)
+                    $("unit-search").value = label(units.find((x) => x.id === u.id) ?? u)
+                    render(); scheduleCheck()
+                }).catch((e) => { $("load-status").textContent = e.message })
+            }
+            const payload = () => ({ id: unit.id, abilities: edit.abilities.map((a) => ({ key: a.key, lines: a.lines })), leader: edit.leader ? { key: edit.leader.key, lines: edit.leader.lines } : null,
+                stats: edit.stats.map((s) => ({ level: s.level, hp: s.hp, atk: s.atk })), skills: edit.skills.map((s) => ({ key: s.key, name: s.name, description: s.description, gaugeMin: s.gaugeMin, gaugeMax: s.gaugeMax, ...skillScriptPart(s) })),
+                details: (({ name, title, description, class: cls, role, leaderName }) => ({ name, title, description, class: cls, role, leaderName }))(edit.details) })
+            const dirty = () => edit && JSON.stringify(payload()) !== saved
+
+            // ---- drawing ----
+            function render() {
+                sentenceRefreshers = []
+                $("unit-head").classList.replace("hidden", "flex")
+                $("save-bar").classList.replace("hidden", "flex")
+                const listed = units.find((x) => x.id === unit.id), cn = ZH() && listed?.cnName ? listed : null
+                $("unit-name").textContent = cn ? `${cn.cnName} (${unit.name})` : unit.name
+                $("unit-info").textContent = A() ? `armament · levels 1 to ${unit.maxLevel} · ${unit.id}`
+                    : `${cn?.cnTitle || unit.title} · ${"★".repeat(unit.rarity || 0)} ${unit.element} · ${unit.id}${unit.custom ? " · custom unit" : ""}`
+                const notes = $("unit-notes"); notes.innerHTML = ""
+                if (unit.saved) notes.appendChild(el("li", "", `Has saved editor changes (Reset ${A() ? "armament" : "unit"} to game takes them away).`))
+                for (const f of unit.others) notes.appendChild(el("li", "", `Also changed by another change file: ${f} (shown here, kept as it is).`))
+                if (unit.kit) notes.appendChild(el("li", "", "Has a Balance by Date kit (kit_dates.json): before its date the game uses that kit; your changes still apply on top."))
+                for (const b of document.querySelectorAll("[data-tab]")) {
+                    const on = b.dataset.tab === tab
+                    b.className = "px-4 py-2 rounded-full " + (on ? "bg-primary text-on-primary font-bold" : "bg-surface-container-high text-on-surface")
+                    b.setAttribute("aria-selected", String(on))
+                    b.onclick = () => { tab = b.dataset.tab; render() }
+                    if (b.dataset.tab === "skill") b.hidden = A() // armaments have no skill
+                }
+                $("tab-abilities").className = tab === "abilities" ? "flex flex-col gap-5 w-full" : "hidden"
+                $("tab-numbers").className = tab === "numbers" ? "flex flex-col gap-5 w-full" : "hidden"
+                $("tab-details").className = tab === "details" ? "flex flex-col gap-5 w-full" : "hidden"
+                $("tab-skill").className = tab === "skill" ? "flex flex-col gap-5 w-full" : "hidden"
+                renderAbilities(); renderNumbers(); renderDetails(); renderSkill(); renderButtons()
+            }
+
+            // ---- details tab: text and class/role columns of the unit's rows ----
+            function renderDetails() {
+                const box = $("tab-details"); box.innerHTML = ""
+                const d = edit.details, g = d.game
+                const sec = el("section", "flex flex-col p-5 border border-outline-variant rounded-3xl w-full gap-3")
+                sec.appendChild(el("h3", "text-xl text-on-background font-semibold", "Details"))
+                sec.appendChild(el("p", "text-sm text-on-surface-variant", A() ? "What the armament page shows. Grey: the game's own." : "What the unit page shows. Grey: the game's own. Name, title and description are the unit's own text; the story, the codex and other screens keep their own text."))
+                const field = (label, key, kind, note) => {
+                    const r = el("div", "flex flex-col gap-1")
+                    r.appendChild(el("label", "text-sm text-on-surface", label))
+                    let input
+                    if (kind === "select") {
+                        input = select(note.options, String(d[key]), (v) => { d[key] = v; changed() }, label)
+                    } else {
+                        input = el(kind === "area" ? "textarea" : "input", INPUT + " w-full max-w-[640px]" + (kind === "area" ? " h-[96px] py-2" : ""))
+                        input.value = d[key]; input.setAttribute("aria-label", label)
+                        input.oninput = () => { d[key] = input.value.replace(/[\r\n]+/g, " "); changed() }
+                    }
+                    r.appendChild(input)
+                    const gameText = kind === "select" ? (note.options.find(([v]) => v === String(g[key]))?.[1] ?? g[key]) : g[key]
+                    r.appendChild(el("span", "text-sm text-on-surface-variant", (note?.text ? note.text + " " : "") + `Game: ${gameText || "(empty)"}`))
+                    sec.appendChild(r)
+                }
+                if (d.armament) {
+                    field("Name", "name", "input")
+                    field("Description", "description", "area")
+                    const errs = el("ul", "flex flex-col gap-1 text-sm"); errs.id = "details-msgs"; sec.appendChild(errs)
+                    box.appendChild(sec)
+                    return
+                }
+                if (d.hasText) {
+                    field("Name", "name", "input")
+                    field("Title", "title", "input")
+                    field("Description", "description", "area")
+                }
+                field("Class", "class", "select", { options: D.classes, text: "Also picks the unit's Power Flip attack, and counts for abilities that target a class." })
+                field("Role", "role", "select", { options: D.roles.map((r) => [r, r]), text: "Label, icon and list filter only." })
+                if (edit.leader) field("Leader skill name", "leaderName", "input")
+                const errs = el("ul", "flex flex-col gap-1 text-sm"); errs.id = "details-msgs"; sec.appendChild(errs)
+                box.appendChild(sec)
+            }
+            function renderButtons() {
+                $("save").disabled = !dirty() || (lastCheck !== null && !lastCheck.ok)
+                $("undo").disabled = !dirty()
+                $("reset").disabled = !unit.saved && !dirty()
+                if (unit.custom) $("reset").title = "A custom unit's changes are in its own file"
+            }
+            function changed() { renderButtons(); scheduleCheck(); schedulePreviews() }
+            // open skill previews follow every edit, not only redraws (rebuilt a moment after the last change, same frame)
+            const previewSlots = new Map() // skill key -> { slot, s, frame: () => current frame }
+            let previewTimer = null
+            function schedulePreviews() {
+                clearTimeout(previewTimer)
+                previewTimer = setTimeout(() => {
+                    for (const [key, p] of previewSlots) {
+                        if (!p.slot.isConnected || !previewOpen.has(key)) { previewSlots.delete(key); continue }
+                        const at = p.frame(), playing = p.playing()
+                        p.slot.innerHTML = ""; p.slot.appendChild(skillPreview(p.s, p.slot, at, playing))
+                    }
+                }, 400)
+            }
+
+            function renderAbilities() {
+                const box = $("tab-abilities"); box.innerHTML = ""
+                if (A()) {
+                    box.appendChild(el("p", "text-sm text-on-surface-variant", `Each effect is one ability of the armament. An effect can have up to 3 versions: the one from the highest armament level reached is used (e.g. + 50 % from level 3, + 100 % from level 5). Values scale from armament level 1 to ${unit.maxLevel}.`))
+                    const game = el("div", "hidden"); game.dataset.abilityGame = JSON.stringify(["armament"]); box.appendChild(game)
+                }
+                edit.abilities.forEach((a, i) => box.appendChild(abilityCard(a, A() ? `Effect ${i + 1}` : `Ability ${a.slot}`, ["abilities", i])))
+                if (A()) {
+                    const add = el("button", BTN, "+ New effect"); add.type = "button"
+                    if (edit.abilities.length >= 10) { add.disabled = true; add.title = "The most is 10 effects" }
+                    add.onclick = () => {
+                        const a = { key: "slot" + edit.abilities.length, slot: edit.abilities.length + 1, lines: [], game: [] }
+                        const first = edit.abilities[0]?.lines[0]
+                        const c = newLine(first ? { lines: [first], game: [] } : a, "0"); c[0] = String(edit.abilities.length); c[2] = "1"
+                        a.lines.push(c); edit.abilities.push(a); render(); changed()
+                    }
+                    box.appendChild(add)
+                }
+                if (edit.leader) box.appendChild(abilityCard(edit.leader, `Leader skill: ${edit.leader.name}`, ["leader"]))
+            }
+            function abilityCard(a, title, where) {
+                const sec = el("section", "flex flex-col p-5 border border-outline-variant rounded-3xl w-full gap-3")
+                const head = el("div", "flex flex-wrap gap-3 items-center")
+                head.appendChild(el("h3", "text-xl text-on-background font-semibold", title))
+                const differs = JSON.stringify(a.lines) !== JSON.stringify(a.game)
+                if (differs) head.appendChild(el("span", "px-3 py-1 rounded-full text-sm bg-primary-container text-on-primary-container", "changed"))
+                const tools = el("div", "flex flex-wrap gap-2 ml-auto")
+                const add = el("button", BTN, A() ? "+ New version" : "+ New line"); add.type = "button"
+                const full = a.lines.length >= LIMIT()
+                if (full) { add.disabled = true; add.title = A() ? "The most is 3 versions" : `The most is ${D.maxLines} lines` }
+                add.onclick = () => {
+                    if (a.lines.length >= LIMIT()) return
+                    const c = newLine(a, "0")
+                    // a new version starts at the next armament level not used yet in this effect (3, then 5)
+                    if (A()) { const used = new Set(a.lines.map((l) => l[2])); c[2] = ["1", "3", "5", "2", "4"].find((v) => !used.has(v) && Number(v) <= unit.maxLevel) ?? "1" }
+                    a.lines.push(c); render(); changed()
+                }
+                const copy = el("button", BTN, A() ? "Copy from another armament" : "Copy a line from another unit"); copy.type = "button"
+                if (full) { copy.disabled = true; copy.title = A() ? "The most is 3 versions" : `The most is ${D.maxLines} lines` }
+                copy.onclick = () => openCopy(a, title)
+                const reset = el("button", BTN, "Reset to game"); reset.type = "button"; reset.disabled = !differs
+                reset.onclick = () => { a.lines = a.game.map((l) => [...l]); render(); changed() }
+                tools.append(add, copy, reset); head.appendChild(tools); sec.appendChild(head)
+                a.lines.forEach((c, n) => sec.appendChild(lineEditor(a, c, n, where)))
+                if (!A()) { const game = el("div", "hidden"); game.dataset.abilityGame = JSON.stringify(where); sec.appendChild(game) }
+                if (A() && a.lines.length === 0) sec.appendChild(el("p", "text-on-surface-variant", "No versions: this effect is dropped when saved."))
+                else if (a.lines.length === 0) sec.appendChild(el("p", "text-on-surface-variant", "No lines: this ability does nothing."))
+                return sec
+            }
+
+            function select(options, value, onChange, label) {
+                const s = el("select", INPUT)
+                if (label) s.setAttribute("aria-label", label)
+                for (const [v, text] of options) { const o = el("option", "", text); o.value = v; s.appendChild(o) }
+                if (!options.some(([v]) => v === value)) { const o = el("option", "", `${value} (current)`); o.value = value; s.appendChild(o) }
+                s.value = value
+                s.onchange = () => onChange(s.value)
+                return s
+            }
+            // code lists: what CN uses; unrestricted = everything (unused ones marked)
+            function codeOptions(part, current, filter) {
+                const used = new Set(usedList(part))
+                const all = Object.keys(D.parts[part])
+                const list = (unrestricted() ? all : all.filter((k) => used.has(k) || k === current)).filter((k) => !filter || filter(k) || k === current)
+                // two codes with the same plain words get the client's name too, so they can be told apart
+                const count = {}
+                for (const k of list) count[codeName(part, k)] = (count[codeName(part, k)] ?? 0) + 1
+                return list.map((k) => [k, codeName(part, k) + (count[codeName(part, k)] > 1 ? ` [${D.parts[part][k].client}]` : "") + (used.has(k) ? "" : " (untested)")])
+                    .sort((x, y) => x[1].localeCompare(y[1]))
+            }
+            const groupOptions = () => [["", "(none)"], ["(None)", "(none, explicit)"], ...D.groups.map((g) => [g, groupName(g)])]
+            const row = (label) => { const r = el("div", "flex flex-wrap gap-2 items-center"); r.appendChild(el("span", "text-sm text-on-surface-variant w-[80px]", label)); return r }
+            function numInput(c, col, u, label) {
+                const i = el("input", INPUT + " w-[96px]"); i.type = "number"; i.step = "any"; i.value = show(c[col], u); i.setAttribute("aria-label", label)
+                i.onchange = () => { c[col] = store(i.value, u); refreshSentence(); changed() }
+                return i
+            }
+            function pairInputs(r, c, cols, u, label) {
+                r.appendChild(numInput(c, cols[0], u, label + " (lowest)"))
+                r.appendChild(el("span", "text-on-surface", "→"))
+                r.appendChild(numInput(c, cols[1], u, label + " (highest)"))
+                if (u.suffix) r.appendChild(el("span", "text-sm text-on-surface-variant", u.suffix))
+            }
+            // the fields a code reads (from the client's parser), drawn by kind
+            function fieldRows(box, c, fields, part, code, skip) {
+                const more = []
+                for (const [f, d] of Object.entries(fields)) {
+                    if (skip.includes(f)) continue
+                    let label = D.words.fields[f] ?? f.replace(/_/g, " ")
+                    if (f === "threshold" && (part === "whenTrigger" || part === "whileTrigger")) { const s = unitOf(f, part, code).suffix; label = s === " s" ? "seconds" : s ? "HP" : part === "whileTrigger" ? "N" : "every N times" }
+                    if (d.pair) { const r = row(label); pairInputs(r, c, d.cols, unitOf(f, part, code), label); box.appendChild(r); continue }
+                    if (f === "character_groups" && d.cols.length === 1) {
+                        const r = row(label); r.appendChild(select(groupOptions(), c[d.cols[0]], (v) => { c[d.cols[0]] = v; refreshSentence(); changed() }, label)); box.appendChild(r); continue
+                    }
+                    if (["trigger_limit", "cooltime", "max_accumulation", "flip_limit", "power_flip_limit"].includes(f) && d.cols.length === 1) {
+                        const r = row(label); const i = el("input", INPUT + " w-[96px]"); i.value = c[d.cols[0]]; i.setAttribute("aria-label", label)
+                        i.onchange = () => { c[d.cols[0]] = i.value.trim(); refreshSentence(); changed() }
+                        r.appendChild(i); r.appendChild(el("span", "text-sm text-on-surface-variant", "(empty or (None) = no limit)")); box.appendChild(r); continue
+                    }
+                    more.push([f, d, label])
+                }
+                if (more.length) {
+                    const det = el("details", "text-sm"); det.appendChild(el("summary", "text-on-surface-variant cursor-pointer", "More settings (as the game has them)"))
+                    for (const [f, d, label] of more) {
+                        const r = row(label)
+                        for (const col of d.cols) {
+                            const i = el("input", INPUT + " w-[120px]"); i.value = c[col]; i.setAttribute("aria-label", `${label} column ${col}`)
+                            i.onchange = () => { c[col] = i.value; refreshSentence(); changed() }
+                            r.appendChild(i)
+                        }
+                        det.appendChild(r)
+                    }
+                    box.appendChild(det)
+                }
+            }
+
+            let sentenceRefreshers = []
+            function refreshSentence() { for (const f of sentenceRefreshers) f() }
+
+            function lineEditor(a, c, n, where) {
+                const p = parts(c)
+                const box = el("div", "flex flex-col gap-2 p-4 rounded-2xl bg-surface-container-low")
+                box.dataset.where = JSON.stringify([...where, n])
+                const top = el("div", "flex flex-wrap gap-2 items-start")
+                const sen = el("p", "flex-1 text-on-surface font-medium")
+                const refresh = () => { sen.textContent = `${n + 1}. ` + sentence(c) }
+                refresh(); sentenceRefreshers.push(refresh)
+                const del = el("button", BTN, A() ? "Remove version" : "Remove line"); del.type = "button"
+                del.onclick = () => { a.lines.splice(n, 1); render(); changed() }
+                top.append(sen, del); box.appendChild(top)
+
+                // conditions
+                const conds = D.blocks.condition.filter((at) => c[at] && c[at] !== "0")
+                for (const at of D.blocks.condition) {
+                    if (!c[at] || c[at] === "0") continue
+                    const r = row("Only if")
+                    r.appendChild(select(codeOptions("condition", c[at]), c[at], (v) => { applyCondition(c, at, v); render(); changed() }, "Condition"))
+                    const f = D.parts.condition[c[at]]?.fields ?? {}
+                    const rm = el("button", BTN, "Remove"); rm.type = "button"
+                    rm.onclick = () => { removeCondition(c, at); render(); changed() }
+                    r.appendChild(rm); box.appendChild(r)
+                    const sub = el("div", "flex flex-col gap-2 pl-[88px]"); fieldRows(sub, c, f, "condition", c[at], []); box.appendChild(sub)
+                }
+                if (conds.length < 3) {
+                    const r = row(conds.length ? "" : "Only if")
+                    const addc = el("button", BTN, conds.length ? "+ Another condition" : "+ Add a condition (none now)"); addc.type = "button"
+                    addc.onclick = () => { const at = D.blocks.condition.find((x) => !c[x] || c[x] === "0"); applyCondition(c, at, usedList("condition").find((k) => k !== "0") ?? "2"); render(); changed() }
+                    r.appendChild(addc); box.appendChild(r)
+                }
+
+                // an armament line's learn level (kept in column 2): the armament level this version is used from
+                if (A()) {
+                    const r = row("From level")
+                    const levels = Array.from({ length: unit.maxLevel }, (_, k) => String(k + 1))
+                    r.appendChild(select(levels.map((v) => [v, "armament level " + v]), c[2] || "1", (v) => { c[2] = v; changed() }, "From armament level"))
+                    box.appendChild(r)
+                }
+
+                // a leader line's awakening tag (leader column 1): shown always, only before awakening, or only after
+                if (where[0] === "leader") {
+                    const r = row("Shown")
+                    const tag = ["0", "1", "2"].includes(c[3]) ? c[3] : "0"
+                    r.appendChild(select([["0", "always"], ["1", "before awakening only"], ["2", "after awakening only"]], tag, (v) => { c[3] = v; changed() }, "Shown"))
+                    box.appendChild(r)
+                }
+
+                // kind + trigger
+                const kr = row("Kind")
+                const kinds = [["0", "when (the moment it happens)"], ["1", "while (as long as it's true)"]]
+                if (c[5] === "2") kinds.push(["2", "at battle start"])
+                kr.appendChild(select(kinds, c[5], (v) => { const fresh = newLine(a, v); for (let i = 0; i < 27; i++) fresh[i] = c[i]; fresh[5] = v; c.splice(0, 126, ...fresh); render(); changed() }, "Kind"))
+                if (c[5] !== "2") {
+                    kr.appendChild(select(codeOptions(p.trig, c[p.trigAt]), c[p.trigAt], (v) => { applyTemplate(c, p.trig, v, p.trigBlock[0], p.trigBlock[1]); render(); changed() }, "Trigger"))
+                }
+                box.appendChild(kr)
+                if (c[5] !== "2") {
+                    const tf = D.parts[p.trig][c[p.trigAt]]?.fields ?? {}
+                    if (tf.trigger_puller) {
+                        const r = row("Who")
+                        const whoAt = tf.trigger_puller.cols[0]
+                        const seen = new Set(D.pairs[p.who === "whileWho" ? "whileWho" : "whenWho"].filter((x) => x.startsWith(c[p.trigAt] + "|")).map((x) => x.split("|")[1]))
+                        // default: the "who" CN uses with this trigger; advanced: any "who" CN uses; unrestricted: all
+                        const usedWho = new Set(D.used[p.who === "whileWho" ? "whileWho" : "whenWho"] ?? [])
+                        const opts = Object.keys(D.parts[p.who]).filter((k) => unrestricted() || seen.has(k) || (checkMode() === "advanced" && usedWho.has(k)) || k === c[whoAt])
+                            .map((k) => [k, codeName(p.who, k) + (seen.has(k) ? "" : usedWho.has(k) ? " (new combination)" : " (untested)")])
+                        r.appendChild(select(opts, c[whoAt], (v) => { c[whoAt] = v; refreshSentence(); changed() }, "Who"))
+                        const wf = D.parts[p.who][c[whoAt]]?.fields ?? {}
+                        if (wf.character_groups) r.appendChild(select(groupOptions(), c[wf.character_groups.cols[0]], (v) => { c[wf.character_groups.cols[0]] = v; refreshSentence(); changed() }, "Who: group"))
+                        box.appendChild(r)
+                    }
+                    const sub = el("div", "flex flex-col gap-2"); fieldRows(sub, c, tf, p.trig, c[p.trigAt], ["trigger_puller"]); box.appendChild(sub)
+                }
+
+                // effect
+                const er = row("Do")
+                er.appendChild(select(codeOptions(p.eff, c[p.effAt]), c[p.effAt], (v) => { applyTemplate(c, p.eff, v, p.effBlock[0], p.effBlock[1]); render(); changed() }, "Effect"))
+                box.appendChild(er)
+                const ef = D.parts[p.eff][c[p.effAt]]?.fields ?? {}
+                if (ef.target) {
+                    const r = row("For"), tAt = ef.target.cols[0]
+                    // "the unit that triggered it" only with a trigger that has a "who"
+                    const hasWho = c[5] !== "2" && Boolean(D.parts[p.trig][c[p.trigAt]]?.fields?.trigger_puller)
+                    r.appendChild(select(Object.keys(D.parts.target).filter((k) => k !== "7" || hasWho || k === c[tAt]).map((k) => [k, codeName("target", k)]), c[tAt], (v) => { c[tAt] = v; refreshSentence(); changed() }, "Target"))
+                    const tf2 = D.parts.target[c[tAt]]?.fields ?? {}
+                    if (tf2.character_groups) r.appendChild(select(groupOptions(), c[tf2.character_groups.cols[0]], (v) => { c[tf2.character_groups.cols[0]] = v; refreshSentence(); changed() }, "Target group"))
+                    box.appendChild(r)
+                }
+                const sub = el("div", "flex flex-col gap-2"); fieldRows(sub, c, ef, p.eff, c[p.effAt], ["target"]); box.appendChild(sub)
+                const msgs = el("ul", "flex flex-col gap-1 text-sm"); msgs.dataset.msgs = JSON.stringify([...where, n]); box.appendChild(msgs)
+                return box
+            }
+            function applyCondition(c, at, code) {
+                const t = D.templates[`condition:${code}`]
+                for (let i = 0; i < 7; i++) c[at + i] = t ? (t[i] ?? "") : ""
+                c[at] = code
+            }
+            function removeCondition(c, at) {
+                // conditions fill the slots in order
+                const blocks = D.blocks.condition.filter((x) => x !== at && c[x] && c[x] !== "0").map((x) => c.slice(x, x + 7))
+                D.blocks.condition.forEach((x, i) => { const b = blocks[i] ?? ["0", "", "", "", "", "", ""]; for (let k = 0; k < 7; k++) c[x + k] = b[k] })
+            }
+
+            // ---- numbers tab ----
+            function renderNumbers() {
+                const box = $("tab-numbers"); box.innerHTML = ""
+                const st = el("section", "flex flex-col p-5 border border-outline-variant rounded-3xl w-full gap-3")
+                st.appendChild(el("h3", "text-xl text-on-background font-semibold", "Stats"))
+                st.appendChild(el("p", "text-sm text-on-surface-variant", "HP and ATK at these levels; the game fills in the levels between. Grey: the game's own."))
+                for (const s of edit.stats) {
+                    const r = row("Lv " + s.level)
+                    for (const k of ["hp", "atk"]) {
+                        r.appendChild(el("span", "text-sm text-on-surface-variant", k.toUpperCase()))
+                        const i = el("input", INPUT + " w-[96px]"); i.type = "number"; i.value = s[k]; i.setAttribute("aria-label", `${k} at level ${s.level}`)
+                        i.onchange = () => { s[k] = Math.round(Number(i.value)); changed() }
+                        r.appendChild(i); r.appendChild(el("span", "text-sm text-on-surface-variant", `(${s.game[k]})`))
+                    }
+                    st.appendChild(r)
+                }
+                box.appendChild(st)
+                const sk = el("section", "flex flex-col p-5 border border-outline-variant rounded-3xl w-full gap-3")
+                sk.appendChild(el("h3", "text-xl text-on-background font-semibold", "Skill gauge"))
+                sk.appendChild(el("p", "text-sm text-on-surface-variant", "At skill level 1 → the highest skill level (Mana Board skill nodes). Skill+ is the version after its evolution node. Skill damage itself is in the skill's script, not here."))
+                for (const s of edit.skills) {
+                    const r = row(s.plus ? "Skill+" : "Skill")
+                    r.appendChild(el("span", "text-sm text-on-surface", s.name))
+                    for (const k of ["gaugeMin", "gaugeMax"]) {
+                        if (k === "gaugeMax") r.appendChild(el("span", "", "→"))
+                        const i = el("input", INPUT + " w-[96px]"); i.type = "number"; i.value = s[k]; i.setAttribute("aria-label", `${s.name} gauge ${k === "gaugeMin" ? "lowest" : "highest"}`)
+                        i.onchange = () => { s[k] = Math.round(Number(i.value)); changed() }
+                        r.appendChild(i)
+                    }
+                    r.appendChild(el("span", "text-sm text-on-surface-variant", `(${s.game.gaugeMin} → ${s.game.gaugeMax})`))
+                    sk.appendChild(r)
+                }
+                if (edit.skills.length) box.appendChild(sk)
+                // every min -> max pair of every line, the same values as the Abilities tab
+                const ab = el("section", "flex flex-col p-5 border border-outline-variant rounded-3xl w-full gap-3")
+                ab.appendChild(el("h3", "text-xl text-on-background font-semibold", A() ? "Effect numbers" : "Ability and leader numbers"))
+                ab.appendChild(el("p", "text-sm text-on-surface-variant", A() ? `Lowest → highest: armament level 1 → ${unit.maxLevel}. The steps between are filled in by the game.` : "Lowest → highest. Abilities: first Mana node → sixth; leader skill: before → after awakening. The steps between are filled in by the game."))
+                const all = [...edit.abilities.map((a, i) => [A() ? `Effect ${i + 1}` : `Ability ${a.slot}`, a]), ...(edit.leader ? [["Leader skill", edit.leader]] : [])]
+                for (const [title, a] of all) a.lines.forEach((c, n) => {
+                    const p = parts(c)
+                    const groups = [["condition", D.blocks.condition.map((at) => [c[at], D.parts.condition[c[at]]?.fields ?? {}]).filter(([k]) => k && k !== "0")],
+                        [p.trig, c[5] === "2" ? [] : [[c[p.trigAt], D.parts[p.trig][c[p.trigAt]]?.fields ?? {}]]], [p.eff, [[c[p.effAt], D.parts[p.eff][c[p.effAt]]?.fields ?? {}]]]]
+                    const pairs = []
+                    for (const [part, list] of groups) for (const [code, fields] of list) for (const [f, d] of Object.entries(fields)) if (d.pair && c[d.cols[0]] !== "") pairs.push([part, code, f, d])
+                    if (!pairs.length) return
+                    const r = el("div", "flex flex-col gap-1 p-3 rounded-2xl bg-surface-container-low")
+                    r.appendChild(el("p", "text-sm text-on-surface", `${title} · ${A() ? "version" : "line"} ${n + 1}: ${sentence(c)}`))
+                    for (const [part, code, f, d] of pairs) { const rr = row(D.words.fields[f] ?? f); pairInputs(rr, c, d.cols, unitOf(f, part, code), `${title} line ${n + 1} ${f}`); r.appendChild(rr) }
+                    ab.appendChild(r)
+                })
+                box.appendChild(ab)
+            }
+
+            // ---- skill tab: the unit's skill scripts as blocks of commands, editable (scripts/skill_editor.cjs) ----
+            // Each skill: s.program = the script being edited (loaded when the tab opens), s.from = the script it came from.
+            // payload() sends the program only when it differs from what the skill row has now.
+            let S = null, skillLoading = null
+            const scriptCache = new Map(), programBase = {}, gameBase = {}
+            const skillData = () => S ? Promise.resolve(S) : (skillLoading ??= api("/skill-data").then((d) => {
+                S = d
+                S.effectFrames = Object.fromEntries(d.effects.filter((e) => e.frames).map((e) => [e.path, e.frames]))
+                const list = el("datalist"); list.id = "skill-effects"
+                for (const e of d.effects) { const o = el("option"); o.value = e.path; o.label = `${e.path.includes("/skill_general/") ? "shared" : "unit's own"}, ${e.skills} skill${e.skills === 1 ? "" : "s"}`; list.appendChild(o) }
+                document.body.appendChild(list)
+                return S
+            }))
+            // a script's text by path, fetched once (the promise is kept, so two asks share one fetch)
+            const loadScript = (p) => {
+                if (!scriptCache.has(p)) scriptCache.set(p, api("/skill-script?path=" + encodeURIComponent(p)).then((r) => JSON.stringify(r.script)).catch((e) => { scriptCache.delete(p); throw e }))
+                return scriptCache.get(p)
+            }
+            const clone = (v) => JSON.parse(JSON.stringify(v))
+            const isEnumV = (v) => Array.isArray(v) && typeof v[0] === "string" && /^[A-Z]/.test(v[0]) && v[0] !== "Block"
+            // numbers by skill level: [{min, max}] (one buff uses {alv_min, alv_max})
+            const rangeKeys = (x) => x && typeof x === "object" && !Array.isArray(x) ? ("min" in x ? ["min", "max"] : "alv_min" in x ? ["alv_min", "alv_max"] : null) : null
+            const isRangeV = (v) => Array.isArray(v) && v.length > 0 && v.every((x) => rangeKeys(x))
+            const isBlockV = (v) => Array.isArray(v) && v[0] === "Block" && Array.isArray(v[1])
+            const isItemV = (v) => Array.isArray(v) && (v[0] === "Command" || v[0] === "Event") && Array.isArray(v[1])
+            const infoOf = (it) => (it[0] === "Event" ? S.events : S.commands)[it[1][0]]
+            // settings that may be ids: named ids, and whole numbers whose meaning isn't known (as the server checks)
+            const mayBeId = (meta, v) => Number.isInteger(v) && (meta.kind === "binds" || (meta.kind !== "subject" && (!meta.label || meta.label.startsWith("(inferred)"))))
+            const num = (n) => typeof n === "number" ? String(Math.round(n * 1000) / 1000) : String(n)
+            const skillChanged = (s) => s.program !== undefined && JSON.stringify(s.program) !== programBase[s.key]
+            // what the payload says about a skill's script
+            function skillScriptPart(s) {
+                if (!skillChanged(s)) return { script: s.script }
+                if (gameBase[s.key] && JSON.stringify(s.program) === gameBase[s.key]) return { script: s.game.script } // back to the game's own
+                return { script: s.script, program: s.program, from: s.from }
+            }
+            function scriptStats(root) {
+                const st = { commands: 0, areas: 0, effects: 0, depth: 0 }
+                ;(function walk(block, d) {
+                    st.depth = Math.max(st.depth, d)
+                    for (const it of block[1]) {
+                        if (isBlockV(it)) { walk(it, d); continue }
+                        if (!isItemV(it)) continue
+                        st.commands++
+                        if (it[1][0] === "CreateHitArea") st.areas++
+                        if (it[1][0] === "ShowEffect") st.effects++
+                        for (const p of it[1].slice(1)) if (isBlockV(p) || isItemV(p)) walk(isBlockV(p) ? p : ["Block", [p]], d + 1)
+                    }
+                })(root, 1)
+                return st
+            }
+            // a new command: CN's most common one (its blocks as CN has them), else blank settings of the right types
+            function newItem(kind, name, scope) {
+                const info = (kind === "Event" ? S.events : S.commands)[name]
+                let it = info.template ? clone(info.template) : [kind, [name, ...info.params.map((p) => {
+                    if (p.type === "ActionDslExpression") return ["Block", []]
+                    const o = Object.values(p.options ?? {})[0]
+                    if (o) return clone(o.example)
+                    if (p.common?.[0]) return clone(p.common[0][0])
+                    return p.type === "Boolean" ? false : p.type === "String" ? "*" : p.type === "Array" ? [] : /int|Number/.test(p.type) ? 0 : null
+                })]]
+                // who it acts on: the unit or its ball when the template's id isn't one named here
+                info.params.forEach((p, i) => {
+                    const v = it[1][i + 1]
+                    if (p.kind === "subject" && Number.isInteger(v) && !(String(v) in S.subjects) && !scope.has(v)) it[1][i + 1] = /ball|attached/.test(p.label) ? -18 : -17
+                })
+                return it
+            }
+            function addPicker(onPick) {
+                const pick = el("select", INPUT + " text-sm"); pick.setAttribute("aria-label", "Add a command")
+                const opt = (v, t) => { const o = el("option", "", t); o.value = v; return o }
+                pick.appendChild(opt("", "+ Add..."))
+                for (const [kind, list, title] of [["Event", S.events, "Timing"], ["Command", S.commands, "Commands"]]) {
+                    const g = el("optgroup"); g.label = title
+                    Object.entries(list).filter(([, c]) => c.skills || unrestricted()).sort((a, b) => b[1].skills - a[1].skills)
+                        .forEach(([name, c]) => g.appendChild(opt(kind + ":" + name, `${c.label}${c.label !== name ? " (" + name + ")" : ""}${c.skills ? ` · ${c.skills} skills` : " · untested"}`)))
+                    pick.appendChild(g)
+                }
+                pick.onchange = () => { if (pick.value) { const [k, n] = pick.value.split(":"); onPick(k, n) } }
+                return pick
+            }
+            // ---- value editors: one per kind of setting ----
+            function subjectSelect(holder, i, scope) {
+                const v = holder[i], opts = [...Object.entries(S.subjects).map(([k, t]) => [k, t]), ...[...scope].map(([k, t]) => [String(k), t])]
+                return select(opts, String(v), (x) => { holder[i] = Number(x); changed() })
+            }
+            // angles: typed in degrees, stored in radians (as the game reads them)
+            const isAngle = (label) => /angle|rotation/.test(label)
+            const DEG = 180 / Math.PI
+            const shown = (v, scale) => scale === 1 ? v : Math.round(v * scale * 1000) / 1000
+            function numberBox(holder, i, isInt, label, onSet, scale = 1) {
+                const box = el("input", INPUT + " w-[96px]"); box.type = "number"; box.step = isInt ? "1" : "any"; box.value = shown(holder[i], scale); box.setAttribute("aria-label", label + (scale !== 1 ? " (degrees)" : ""))
+                box.onchange = () => {
+                    const n = Number(box.value); if (box.value === "" || !Number.isFinite(n)) { box.value = shown(holder[i], scale); return }
+                    holder[i] = isInt ? Math.round(n) : scale === 1 ? n : n / scale
+                    box.value = shown(holder[i], scale); (onSet ?? changed)()
+                }
+                return box
+            }
+            // the values inside a choice, by name (from the client's battle code and CN's values)
+            const INNER = {
+                Circle: ["radius"], Rectangle: ["width", "height"], Sector: ["radius", "angle"],
+                SpecifyHitAreaLifetimeDirectly: ["frames"], SpecifyHitAreaLifetimeSLv: ["frames"], SpecificFrame: ["frames"], SpecifyEffectLifetimeDirectly: ["frames"],
+                CalculatedUsingMaxNumOfHits: ["hits"], SpecifyMinHitIntervalDirectly: ["frames between hits"], Some: ["value"],
+                ResolveByElement: ["effect"], SpecifyEffectDirectly: ["effect"],
+            }
+            // a buff's values (the client's AdditionalConditionKindTools: time, content, max stacks); amount: 0.4 = +40 %
+            const AC3 = ["frames", "amount", "max stacks"]
+            for (const k of ["ACAttackPoint", "ACSkillDamage", "ACAbilityDamage", "ACAbilityDamageResistance", "ACDirectAttackDamageResistance", "ACPowerFlipDamageResistance",
+                "ACSkillDamageResistance", "ACFeverPoint", "ACStun", "ACOiuchi", "ACToleranceOfDebuff", "ACPowerFlipDamage", "ACDirectDamage", "ACSpeedup", "ACSkillGaugeCharging",
+                "ACSeparatedTermPowerFlipDamage", "ACSeparatedTermDirectDamage"]) INNER[k] = AC3
+            for (const k of ["ACInvincible", "ACPiercing", "ACFlying", "ACSilence", "ACSwift", "ACBuffRejection", "ACHealRejection"]) INNER[k] = ["frames"]
+            Object.assign(INNER, {
+                ACPoison: ["frames", "damage", "max stacks"], ACRegeneration: ["frames", "amount"],
+                ACToleranceOfElement: ["frames", "element", "amount", "max stacks"], ACDamageOfElement: ["frames", "element", "amount", "max stacks"],
+                ACDamageOfElementPercent: ["frames", "element", "value 1", "value 2", "value 3", "max stacks"],
+                ACSpecialEfficacy: ["frames", "against unit kinds (codes)", "amount", "max stacks"],
+                ACParalysis: ["frames", "one shared timer"], ACFrozen: ["frames", "one shared timer"],
+                ACAdditionalDirectAttack: ["frames", "extra hits", "damage", "max stacks"],
+                ACAdversity: ["frames", "value 1", "value 2", "max stacks"], ACFixedSpeed: ["frames", "value 1", "value 2", "max stacks"],
+                ACBipolar: ["frames", "value 1", "value 2", "setting", "max stacks"], ACGeneralBipolar: ["frames", "value", "list"],
+                ACGuts: ["times"], ACUnique: ["unique buff id", "value"], ACComboBoost: ["ball flips it lasts", "amount"],
+                ACComboRestriction: ["frames", "amount"], ACPowerFlipComboCountDown: ["frames", "amount", "max stacks", "Power Flips it lasts"],
+                DCToleranceOfElementDetail: ["1 buffs, 2 debuffs, 3 both", "element"], Some$Tween: ["frames", "easing"],
+                GH: ["toward"], CreateImaginaryTarget: ["(inferred) offset"],
+            })
+            // what a choice means, beside its name (directions: tested in game, docs/research/skill-effects.md)
+            const CHOICE_WORDS = {
+                AB: "fixed, up the screen (never turns)", EF: "the way it is moving", CD: "the attack area's own rotation", GH: "toward something (pick it)",
+                ForesideOfCharacter: "in front of units", BacksideOfCharacter: "behind units", SameAsCharacter: "same layer as units", SuperForesideOfCharacter: "in front of everything",
+                UntilTargetTerminates: "until what it's on ends", PlayOnlyFirstSequence: "play once", SpecificFrame: "for N frames", SpecifyEffectLifetimeDirectly: "for N frames",
+                ResolveByElement: "shared effect, in the unit's element", SpecifyEffectDirectly: "this exact effect file",
+            }
+            const isRemoval = (h) => /^DC/.test(h) && h !== "DCToleranceOfElementDetail"
+            // elements as the scripts number them (1 Fire ... 6 Dark; Clara's 1 = Fire resistance)
+            const ELEMENTS = [["1", "Fire"], ["2", "Water"], ["3", "Thunder"], ["4", "Wind"], ["5", "Light"], ["6", "Dark"], ["254", "none"], ["255", "the unit's own"]]
+            // groups to find (the client's SearchingCondition)
+            const GROUPS = [["1", "the unit"], ["33", "the party"], ["34", "the leader"], ["35", "the party, not the unit"], ["36", "lowest HP (amount)"], ["37", "lowest HP (%)"],
+                ["38", "highest attack"], ["39", "highest skill damage"], ["49", "all enemies"], ["50", "small enemies"], ["51", "the boss"], ["52", "funnels"], ["65", "coffins"],
+                ["81", "the unit's multiballs"], ["82", "units without multiballs"], ["83", "1st unit"], ["84", "2nd unit"], ["85", "3rd unit"], ["86", "all multiballs"],
+                ["87", "summoned multiballs"], ["97", "the main squad"], ["113", "main squad members"], ["114", "main squad, not the unit"], ["129", "all sub squads"],
+                ["130", "the unit's sub squads"], ["131", "summoned sub squads"], ["145", "all sub squad members"], ["146", "the unit's sub squad members"], ["147", "summoned sub squad members"]]
+            const codeSelect = (list, holder, i, label, after) => select(list, String(holder[i]), (x) => { holder[i] = Number(x); (after ?? changed)() }, label)
+            // formations (inferred from CN's values): Circle = ring, NWay = fan, Line = row
+            const FORMATION = { Circle: ["areas", "ring radius"], NWay: ["areas", "angle between"], Line: ["areas", "spacing"], AShaped: ["areas", "angle", "distance"] }
+            function rangeBoxes(list, label, onSet) {
+                const wrap = el("span", "flex flex-wrap gap-2 items-center")
+                const scale = isAngle(label) ? DEG : 1
+                list.forEach((r, j) => {
+                    if (j) wrap.appendChild(el("span", "text-on-surface-variant", "/"))
+                    const [lo, hi] = rangeKeys(r)
+                    wrap.appendChild(numberBox(r, lo, false, `${label} at skill level 1`, onSet, scale))
+                    wrap.appendChild(el("span", "text-on-surface", "→"))
+                    wrap.appendChild(numberBox(r, hi, false, `${label} at the top skill level`, onSet, scale))
+                    if (scale !== 1) wrap.appendChild(el("span", "text-sm text-on-surface-variant", "°"))
+                })
+                return wrap
+            }
+            // a setting's value as an editor; meta: the parameter (label, type, kind, options); rerender: after a change of shape
+            function valueEditor(holder, i, meta, scope, rerender, ctx = {}) {
+                const v = holder[i], label = meta.label || "setting"
+                const done = () => (ctx.onSet ?? changed)()
+                const wrap = el("span", "flex flex-wrap gap-2 items-center")
+                if (unrestricted() && !ctx.inner && typeof v === "object" && v !== null) {
+                    const raw = el("button", BTN, "{ }"); raw.type = "button"; raw.title = "Edit as text (Unrestricted)"
+                    raw.onclick = () => {
+                        const t = prompt(`${label}, as the script stores it:`, JSON.stringify(holder[i]))
+                        if (t === null) return
+                        try { holder[i] = JSON.parse(t); done(); rerender() } catch { alert("That isn't valid JSON.") }
+                    }
+                    wrap.appendChild(raw)
+                }
+                if (v === null || v === undefined) {
+                    const opts = Object.keys(meta.options ?? {})
+                    wrap.appendChild(el("span", "text-on-surface-variant", "none"))
+                    if (opts.length) { const s = select([["", "(set...)"], ...opts.map((o) => [o, o])], "", (x) => { if (x) { holder[i] = clone(meta.options[x].example); done(); rerender() } }, label); wrap.appendChild(s) }
+                    return wrap
+                }
+                if (typeof v === "boolean") {
+                    const box = el("input"); box.type = "checkbox"; box.checked = v; box.setAttribute("aria-label", label)
+                    box.onchange = () => { holder[i] = box.checked; done() }
+                    wrap.appendChild(box); return wrap
+                }
+                if (typeof v === "number" && (/^element/.test(label) || label === "element") && ELEMENTS.some(([k]) => k === String(v))) { wrap.appendChild(codeSelect(ELEMENTS, holder, i, label, () => { done(); rerender() })); return wrap }
+                if (typeof v === "number" && /^who it may go to/.test(label)) { wrap.appendChild(codeSelect([["1", "a unit"], ["2", "the party"], ["3", "either"]], holder, i, label)); return wrap }
+                if (typeof v === "number" && meta.kind === "group") { wrap.appendChild(codeSelect(GROUPS, holder, i, label)); return wrap }
+                if (typeof v === "number") {
+                    const angle = meta.kind !== "subject" && meta.type !== "int" && isAngle(label)
+                    wrap.appendChild(meta.kind === "subject" ? subjectSelect(holder, i, scope) : numberBox(holder, i, !angle && (meta.type === "int" || Number.isInteger(v) && ctx.inner), label, ctx.onSet, angle ? DEG : 1))
+                    if (angle) wrap.appendChild(el("span", "text-sm text-on-surface-variant", "°"))
+                    if (/frames/.test(label) && v > 0 && v < 99999) wrap.appendChild(el("span", "text-sm text-on-surface-variant", `≈ ${num(v / 60)} s`))
+                    return wrap
+                }
+                if (typeof v === "string") {
+                    const box = el("input", INPUT + (ctx.effect ? " w-full max-w-[640px]" : " w-[120px]")); box.value = v; box.setAttribute("aria-label", label)
+                    if (ctx.effect) box.setAttribute("list", ctx.list ?? "skill-effects")
+                    box.onchange = () => { holder[i] = box.value.replace(/[\r\n]+/g, " "); done() }
+                    wrap.appendChild(box); return wrap
+                }
+                if (isRangeV(v)) { wrap.appendChild(rangeBoxes(v, label, ctx.onSet)); return wrap }
+                if (isEnumV(v)) {
+                    const opts = Object.keys(meta.options ?? {})
+                    if (opts.length && !ctx.inner) wrap.appendChild(select(opts.map((o) => [o, CHOICE_WORDS[o] ? `${o}: ${CHOICE_WORDS[o]}` : o]), v[0], (x) => { holder[i] = clone(meta.options[x].example); done(); rerender() }, label))
+                    else wrap.appendChild(el("span", "text-on-surface", v[0]))
+                    const effect = v[0] === "ResolveByElement" || v[0] === "SpecifyEffectDirectly"
+                    for (let k = 1; k < v.length; k++) {
+                        if (effect && k === 2 && v[k] === 255) continue // 255 = the unit's element
+                        const names = /formation/.test(label) ? FORMATION[v[0]] : isRemoval(v[0]) ? ["1 buffs, 2 debuffs, 3 both"] : v[0] === "Some" && /curve/.test(label) ? INNER.Some$Tween : INNER[v[0]]
+                        const name = names?.[k - 1]
+                        if (v[0] === "GH" && k === 1 && typeof v[1] === "number") { wrap.appendChild(el("span", "text-sm text-on-surface-variant", "toward")); wrap.appendChild(subjectSelect(v, 1, scope)); continue }
+                        // a value with its name, kept together on one line
+                        const pair = el("span", "flex gap-2 items-center" + (effect && k === 1 ? " w-full" : ""))
+                        if (name && !effect) pair.appendChild(el("span", "text-sm text-on-surface-variant", name))
+                        pair.appendChild(valueEditor(v, k, { label: name ?? `${label} (${k})` }, scope, rerender, { inner: true, effect: effect && k === 1, onSet: ctx.onSet, list: ctx.list }))
+                        wrap.appendChild(pair)
+                    }
+                    return wrap
+                }
+                if (Array.isArray(v)) {
+                    // a list of choices (a buff's conditions...): each editable, add and remove
+                    const opts = Object.keys(meta.options ?? {})
+                    if (v.every(isEnumV) && (opts.length || v.length)) {
+                        const col = el("span", "flex flex-col gap-1")
+                        v.forEach((x, j) => {
+                            const r = el("span", "flex flex-wrap gap-2 items-center")
+                            r.appendChild(valueEditor(v, j, { ...meta, label: `${label} ${j + 1}` }, scope, rerender, { onSet: ctx.onSet }))
+                            const rm = el("button", BTN, "Remove"); rm.type = "button"; rm.onclick = () => { v.splice(j, 1); done(); rerender() }
+                            r.appendChild(rm); col.appendChild(r)
+                        })
+                        if (opts.length) col.appendChild(select([["", "+ Add..."], ...opts.map((o) => [o, o])], "", (x) => { if (x) { v.push(clone(meta.options[x].example)); done(); rerender() } }, `Add to ${label}`))
+                        else if (!v.length) col.appendChild(el("span", "text-on-surface-variant", "(empty)"))
+                        wrap.appendChild(col); return wrap
+                    }
+                    if (!v.length) { wrap.appendChild(el("span", "text-on-surface-variant", "(empty)")); return wrap }
+                    v.forEach((x, j) => wrap.appendChild(valueEditor(v, j, { label: `${label} ${j + 1}` }, scope, rerender, { inner: true, onSet: ctx.onSet })))
+                    return wrap
+                }
+                wrap.appendChild(el("span", "text-sm text-on-surface", JSON.stringify(v)))
+                return wrap
+            }
+            // ---- effects drawn on attack areas: CN draws each shared effect at a fixed size per scale (effectSizes, measured
+            // from CN's own areas: e.g. spread = radius 42 at scale 1), so the editor can size an effect to its area ----
+            let keepFit = prefs.get("skill-editor-fit") !== "0", currentProgram = null
+            const effectPath = (fx) => Array.isArray(fx) && typeof fx[1] === "string" ? fx[1] : null
+            const r2 = (n) => Math.round(n * 100) / 100
+            const areaEnds = (shape, end) => ({ kind: shape?.[0], a: shape?.[1]?.[0]?.[end], b: shape?.[2]?.[0]?.[end] })
+            // the scale that draws an effect as big as an area (one end of skill levels); null when its size isn't known
+            function fitScale(size, area) {
+                if (!size || !(area.a > 0)) return null
+                const round = area.kind === "Circle" || area.kind === "Sector"
+                if (size.shape === "Circle") return round ? area.a / size.radius : Math.min(area.a, area.b) / 2 / size.radius
+                return round ? Math.sqrt((2 * area.a / size.width) * (2 * area.a / size.height)) : Math.sqrt((area.a / size.width) * (area.b / size.height))
+            }
+            // the effects drawn on this attack area as it appears ("when it appears", attached to the new area)
+            const effectsOnArea = (p) => {
+                const blk = isBlockV(p[20]) ? p[20][1] : isItemV(p[20]) ? [p[20]] : []
+                return blk.filter((c) => isItemV(c) && c[1][0] === "ShowEffect" && c[1][3] === p[19]).map((c) => c[1])
+            }
+            const scaleOf = (fx) => Array.isArray(fx[12]) && fx[12][0] === "Some" ? (isRangeV(fx[12][1]) ? fx[12][1][0] : { min: fx[12][1], max: fx[12][1] }) : { min: 1, max: 1 }
+            // sets every known effect on the area to the area's size (both ends of skill levels)
+            function fitArea(p) {
+                for (const fx of effectsOnArea(p)) {
+                    const size = S.effectSizes?.[effectPath(fx[2])]
+                    const lo = fitScale(size, areaEnds(p[9], "min")), hi = fitScale(size, areaEnds(p[9], "max"))
+                    if (lo && hi) fx[12] = ["Some", [{ min: r2(lo), max: r2(hi) }]]
+                }
+            }
+            const shapeWords = (k) => ({ Circle: "a circle", Sector: "a fan", Rectangle: "a rectangle" })[k] ?? k
+            // what each effect on an area draws, and where that differs from what hits
+            function drawnNotes(p) {
+                const out = [], area = areaEnds(p[9], "max")
+                for (const fx of effectsOnArea(p)) {
+                    const path = effectPath(fx[2]), size = S.effectSizes?.[path], sc = scaleOf(fx).max, name = (path ?? "?").split("/").pop().replace(/_/g, " ")
+                    if (!size) {
+                        const life = effectLife(fx), alife = areaLife(p)
+                        const warn = typeof life === "number" && alife && (life < alife * 0.75 || life > alife * 1.5) ? `it shows for ${life} frames, the area hits for ${alife}` : ""
+                        out.push({ text: `Drawn: ${name}, size not known (not one of the shared effects CN draws on areas)${typeof life === "number" ? `, for ${secs(life)}` : life === "area" ? ", for as long as the area lasts" : ""}`, warn })
+                        continue
+                    }
+                    const drawn = size.shape === "Circle" ? `a circle of radius ${Math.round(size.radius * sc)}` : `a ${Math.round(size.width * sc)} × ${Math.round(size.height * sc)} rectangle`
+                    let warn = ""
+                    const round = area.kind === "Circle" || area.kind === "Sector"
+                    if (area.kind === "Sector") warn = "the picture is round but only the fan hits: no shared effect is fan-shaped (CN's fans use units' own art)"
+                    else if ((size.shape === "Circle") !== round) warn = `the picture is ${shapeWords(size.shape)}, the area is ${shapeWords(area.kind)}`
+                    else {
+                        const want = fitScale(size, area)
+                        if (want && Math.abs(sc / want - 1) > 0.2) warn = `the picture is ${Math.round(Math.abs(sc / want - 1) * 100)} % ${sc > want ? "bigger" : "smaller"} than what hits (scale ${r2(want)} fits)`
+                    }
+                    // how long it shows against how long the area hits
+                    const life = effectLife(fx), alife = areaLife(p)
+                    let when = ""
+                    if (life === "area") when = ", for as long as the area lasts"
+                    else if (typeof life === "number") when = `, for ${secs(life)}`
+                    if (!warn && typeof life === "number" && alife) {
+                        if (life < alife * 0.75) warn = `the picture is gone at frame ${life} but the area hits until frame ${alife}`
+                        else if (life > alife * 1.5) warn = `the picture plays on to frame ${life} after the area stops hitting at frame ${alife}`
+                    }
+                    out.push({ text: `Drawn: ${name} at scale ${sc} ≈ ${drawn}${when}`, warn })
+                }
+                return out
+            }
+            // effect suggestions: the shared effects that fit an area's shape first
+            function effectList(kind) {
+                const want = kind === "Rectangle" ? "Rectangle" : "Circle", id = "skill-effects-" + want
+                if (!document.getElementById(id)) {
+                    const list = el("datalist"); list.id = id
+                    const sized = S.effects.filter((e) => S.effectSizes?.[e.path]?.shape === want), rest = S.effects.filter((e) => !sized.includes(e))
+                    for (const e of [...sized, ...rest]) {
+                        const o = el("option"), z = S.effectSizes?.[e.path]; o.value = e.path
+                        o.label = sized.includes(e) ? `fits ${shapeWords(want)} · scale 1 = ${want === "Circle" ? "radius " + z.radius : z.width + " × " + z.height}` : `${e.path.includes("/skill_general/") ? "shared" : "unit's own"}, size not known`
+                        list.appendChild(o)
+                    }
+                    document.body.appendChild(list)
+                }
+                return id
+            }
+
+            // ---- how long things last (frames; 60 = 1 s) ----
+            const topOf = (v) => typeof v === "number" ? v : isRangeV(v) ? v[0][rangeKeys(v[0])[1]] : null
+            // an attack area's lifetime (null when it isn't a number of frames)
+            const areaLife = (p) => Array.isArray(p[13]) && /^SpecifyHitAreaLifetime/.test(p[13][0]) ? topOf(p[13][1]) : null
+            // an effect's time on screen: frames, "area" (as long as what it's on), or null (not known)
+            function effectLife(fx) {
+                const lt = fx[5], fr = S.effectFrames?.[effectPath(fx[2])]
+                if (!Array.isArray(lt)) return null
+                if (/^SpecifyEffectLifetime/.test(lt[0])) return topOf(lt[1])
+                if (lt[0] === "PlayOnlyFirstSequence") return fr ? fr.first : null
+                if (lt[0] === "UntilTargetTerminates") return "area"
+                return null
+            }
+            const secs = (f) => `${f} frames (${num(f / 60)} s)`
+            // the skill's timeline: when it ends, and when the ball is stopped (Wait and Repeat move what's inside later)
+            function skillTimeline(root) {
+                const out = { end: 0, stops: [], onBall: [] }
+                const walk = (block, t) => {
+                    for (const it of block[1]) {
+                        if (isBlockV(it)) { walk(it, t); continue }
+                        if (!isItemV(it)) continue
+                        const p = it[1], kids = p.slice(1).filter((x) => isBlockV(x) || isItemV(x)).map((x) => isBlockV(x) ? x : ["Block", [x]])
+                        let at = t
+                        if (it[0] === "Event" && p[0] === "Wait" && typeof p[1] === "number") at = t + p[1]
+                        if (it[0] === "Event" && p[0] === "Repeat" && typeof p[1] === "number" && typeof p[2] === "number") at = t + p[1] * Math.max(0, p[2] - 1)
+                        if (p[0] === "CreateHitArea") {
+                            const life = areaLife(p)
+                            if (life !== null) out.end = Math.max(out.end, t + life)
+                            if (p[2] === -18 && p[7]) out.onBall.push({ what: "an attack area", from: t, to: life === null ? null : t + life })
+                        }
+                        if (p[0] === "ShowEffect") {
+                            const life = effectLife(p)
+                            if (typeof life === "number") out.end = Math.max(out.end, t + life)
+                            if (p[3] === -18 && p[10]) out.onBall.push({ what: "an effect", from: t, to: typeof life === "number" ? t + life : null })
+                        }
+                        if ((p[0] === "StopBall" || p[0] === "HideCharacter" || p[0] === "MoveBall") && typeof (p[0] === "MoveBall" ? p[4] : p[2]) === "number") {
+                            const f = p[0] === "MoveBall" ? p[4] : p[2]
+                            out.end = Math.max(out.end, t + f)
+                            if (p[0] === "StopBall") out.stops.push([t, t + f])
+                        }
+                        out.end = Math.max(out.end, t)
+                        for (const k of kids) walk(k, at)
+                    }
+                }
+                walk(root, 0)
+                return out
+            }
+            // how often an attack area hits each enemy, from its "time between hits", max hits and "disappears" settings
+            function hitsPerEnemy(p) {
+                const life = areaLife(p), iv = p[14], max = Array.isArray(p[15]) && p[15][0] === "Some" ? topOf(p[15][1]) : null
+                let n = null, every = null
+                if (Array.isArray(iv) && iv[0] === "CalculatedUsingMaxNumOfHits") { n = topOf(iv[1]); if (life) every = Math.round(life / n * 10) / 10 }
+                if (Array.isArray(iv) && iv[0] === "SpecifyMinHitIntervalDirectly" && life) { every = topOf(iv[1]); n = Math.max(1, Math.ceil(life / every)) }
+                if (n !== null && max) n = Math.min(n, max)
+                if (p[16] === true) n = 1 // disappears when it hits
+                const areas = Array.isArray(p[12]) && p[12][0] !== "Single" && typeof p[12][1] === "number" ? p[12][1] : 1
+                return { n, every, areas }
+            }
+            const ELEMENT_NAMES = Object.fromEntries(ELEMENTS)
+
+            // ---- effect viewer: plays an Effect card's effect (web/public/js/parts-player.js, the client's own parts player) ----
+            const viewerOpen = new WeakSet() // the ShowEffect commands whose viewer is open (kept across redraws)
+            const ELEMENT_COLOUR = { Fire: "red", Water: "blue", Thunder: "yellow", Wind: "green", Light: "white", Dark: "black" }
+            const effectCache = new Map()
+            const loadEffect = (path, colour) => {
+                const key = path + "|" + (colour ?? "")
+                if (!effectCache.has(key)) effectCache.set(key, api("/effect?path=" + encodeURIComponent(path) + (colour ? "&colour=" + colour : "")).then((files) => new Promise((ok) => {
+                    const img = new Image(); img.onload = () => ok({ files, img }); img.onerror = () => ok({ files, img: null })
+                    img.src = "/api/unit-editor/effect-image?sheet=" + encodeURIComponent(files.sheet)
+                })).catch((e) => { effectCache.delete(key); throw e }))
+                return effectCache.get(key)
+            }
+            // fx: the ShowEffect command (its settings); area: the attack area it's drawn on, if any
+            function effectViewer(fx, area) {
+                const box = el("div", "flex flex-col gap-2 p-3 rounded-2xl bg-surface-container-high")
+                const path = effectPath(fx[2]), shared = fx[2]?.[0] === "ResolveByElement"
+                if (!path) { box.appendChild(el("p", "text-sm text-on-surface-variant", "No effect path to show.")); return box }
+                const canvas = el("canvas"); canvas.width = 360; canvas.height = 300
+                canvas.style.cssText = "width: 100%; max-width: 360px; background: #101418; border-radius: 12px; image-rendering: pixelated"
+                const status = el("p", "text-sm text-on-surface-variant", "Loading the effect...")
+                const controls = el("div", "flex flex-wrap gap-2 items-center")
+                box.append(canvas, controls, status)
+                let colour = shared ? (ELEMENT_COLOUR[unit?.element] ?? "blue") : null
+                const scaleOfFx = scaleOf(fx).max || 1
+                const start = () => loadEffect(path, colour).then(({ files, img }) => {
+                    const player = new PartsPlayer(files.parts, files.atlas, img)
+                    // fit most frames (and the hit area) in the canvas: a short burst bigger than the rest may spill over
+                    const radii = []
+                    for (let f = 0; f < player.total; f++) { const b = player.bounds(f); if (b) radii.push(Math.max(-b.minX, b.maxX, -b.minY, b.maxY)) }
+                    radii.sort((x, y) => x - y)
+                    let r = (radii[Math.floor((radii.length - 1) * 0.8)] ?? 0) * scaleOfFx
+                    const hit = area ? areaEnds(area[9], "max") : null
+                    if (hit?.a) r = Math.max(r, hit.kind === "Rectangle" ? Math.max(hit.a, hit.b) / 2 : hit.a)
+                    const zoom = r > 0 ? Math.min(canvas.width, canvas.height) / 2 / (r * 1.08) : 1
+                    let frame = 0, playing = true, last = 0
+                    controls.innerHTML = ""
+                    const play = el("button", BTN, "Pause"); play.type = "button"
+                    play.onclick = () => { playing = !playing; play.textContent = playing ? "Pause" : "Play" }
+                    const slider = el("input"); slider.type = "range"; slider.min = "0"; slider.max = String(Math.max(0, player.total - 1)); slider.value = "0"; slider.setAttribute("aria-label", "Frame")
+                    slider.oninput = () => { playing = false; play.textContent = "Play"; frame = Number(slider.value) }
+                    const label = el("span", "text-sm text-on-surface-variant")
+                    controls.append(play, slider, label)
+                    if (files.colours.length > 1) controls.appendChild(select(files.colours.map((c) => [c, c]), colour, (c) => { colour = c; start() }, "Colour"))
+                    const seqs = (files.timeline?.sequences ?? []).map((q) => `${q.name} ${q.begin}-${q.end} (${q.kind})`).join(" · ")
+                    status.textContent = `${path.split("/").pop().replace(/_/g, " ")} at scale ${scaleOfFx}: ${player.total} frames${seqs ? " · " + seqs : ""}` +
+                        (hit?.a ? `. Outline: what the attack area hits (${hit.kind === "Rectangle" ? hit.a + " × " + hit.b : "radius " + hit.a}).` : ".") + " Plays at 60 frames a second, as in battle."
+                    const ctx = canvas.getContext("2d")
+                    const draw = () => {
+                        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"
+                        ctx.fillStyle = "#101418"; ctx.fillRect(0, 0, canvas.width, canvas.height)
+                        const cx = canvas.width / 2, cy = canvas.height / 2
+                        ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, canvas.height); ctx.moveTo(0, cy); ctx.lineTo(canvas.width, cy); ctx.stroke()
+                        ctx.imageSmoothingEnabled = false
+                        player.draw(ctx, frame, cx, cy, zoom * scaleOfFx)
+                        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"
+                        if (hit?.a) {
+                            ctx.strokeStyle = "rgba(255,210,80,0.9)"; ctx.setLineDash([6, 4]); ctx.beginPath()
+                            if (hit.kind === "Rectangle") ctx.rect(cx - hit.a / 2 * zoom, cy - hit.b / 2 * zoom, hit.a * zoom, hit.b * zoom)
+                            else if (hit.kind === "Sector") { ctx.moveTo(cx, cy); ctx.arc(cx, cy, hit.a * zoom, -Math.PI / 2 - (hit.b ?? 0) / 2, -Math.PI / 2 + (hit.b ?? 0) / 2); ctx.closePath() }
+                            else ctx.arc(cx, cy, hit.a * zoom, 0, Math.PI * 2)
+                            ctx.stroke(); ctx.setLineDash([])
+                        }
+                        label.textContent = `frame ${frame + 1} / ${player.total}`
+                        slider.value = String(frame)
+                    }
+                    const tick = (time) => {
+                        if (!canvas.isConnected) return
+                        if (playing && time - last >= 1000 / 60) { last = time; frame = (frame + 1) % Math.max(1, player.total) }
+                        draw(); requestAnimationFrame(tick)
+                    }
+                    requestAnimationFrame(tick)
+                }).catch((e) => { status.textContent = "Couldn't load the effect: " + e.message })
+                start()
+                return box
+            }
+
+            // ---- skill preview: the script run frame by frame (web/public/js/skill-stage.js), the unit's sprite, effects, areas ----
+            const previewOpen = new Set() // skill keys whose preview is open
+            const spriteCache = new Map() // unit's internal name -> its sprite
+            const loadSprite = () => {
+                const dev = unit?.dev
+                if (!dev) return Promise.resolve(null)
+                if (!spriteCache.has(dev)) spriteCache.set(dev, api("/sprite?unit=" + encodeURIComponent(dev)).then((d) => new Promise((ok) => {
+                    const img = new Image(); img.onload = () => ok({ ...d, image: img }); img.onerror = () => ok(null)
+                    img.src = "/api/unit-editor/sprite-image?unit=" + encodeURIComponent(dev)
+                })).catch(() => null))
+                return spriteCache.get(dev)
+            }
+            // slot: where it's shown (to rebuild it there after an edit); from / wasPlaying: where it was
+            function skillPreview(s, slot, from = 0, wasPlaying = true) {
+                const box = el("div", "flex flex-col gap-2 p-3 rounded-2xl bg-surface-container-high")
+                const canvas = el("canvas"); canvas.width = 360; canvas.height = 480
+                canvas.style.cssText = "width: 100%; max-width: 360px; background: #101418; border-radius: 12px"
+                const controls = el("div", "flex flex-wrap gap-2 items-center"), status = el("p", "text-sm text-on-surface-variant", "Getting the unit and effects...")
+                box.append(canvas, controls, status)
+                const colour = ELEMENT_COLOUR[unit?.element] ?? "blue"
+                const sim = SkillPreview.simulate(s.program, S.effectFrames ?? {}, { colour })
+                const effect = (path, shared) => loadEffect(path, shared ? colour : null).then(({ files, img }) => new PartsPlayer(files.parts, files.atlas, img))
+                loadSprite().then((sprite) => {
+                    const stage = new SkillPreview.SkillStage(canvas, sim, sprite, effect, S.effectFrames ?? {})
+                    let frame = Math.min(from, sim.frames.length - 1), playing = wasPlaying, last = 0
+                    if (slot) previewSlots.set(s.key, { slot, s, frame: () => frame, playing: () => playing })
+                    const play = el("button", BTN, playing ? "Pause" : "Play"); play.type = "button"
+                    play.onclick = () => { playing = !playing; play.textContent = playing ? "Pause" : "Play" }
+                    const again = el("button", BTN, "From the start"); again.type = "button"; again.onclick = () => { frame = 0; playing = true; play.textContent = "Pause" }
+                    const slider = el("input"); slider.type = "range"; slider.min = "0"; slider.max = String(sim.frames.length - 1); slider.value = String(frame); slider.setAttribute("aria-label", "Frame")
+                    slider.oninput = () => { playing = false; play.textContent = "Play"; frame = Number(slider.value) }
+                    const label = el("span", "text-sm text-on-surface-variant")
+                    controls.append(play, again, slider, label)
+                    status.textContent = `${(sim.frames.length / 60).toFixed(1)} s in all: the unit's skill pose and the cut-in for the first second (as in battle), then the script. ` +
+                        "Dashed: what an attack area hits, while it hits. " + sim.notes.join(" ") + " The ball is shown standing still unless Move the ball moves it." + (sprite ? "" : " (No sprite for this unit in the game's files: a circle stands in.)")
+                    const tick = (time) => {
+                        if (!canvas.isConnected) return
+                        if (playing && time - last >= 1000 / 60) { last = time; frame = frame + 1 >= sim.frames.length ? 0 : frame + 1 }
+                        stage.draw(frame)
+                        label.textContent = frame < sim.cutin ? `cut-in ${frame + 1} / ${sim.cutin}` : `script frame ${frame - sim.cutin} (${((frame - sim.cutin) / 60).toFixed(2)} s)`
+                        slider.value = String(frame)
+                        requestAnimationFrame(tick)
+                    }
+                    requestAnimationFrame(tick)
+                })
+                return box
+            }
+
+            // ---- blocks: cards with their settings; add, move, copy, remove ----
+            // getBlock/setBlock: a block slot may hold a block, one command or nothing; it becomes a block when changed
+            function blockEditor(slot, outer, depth, rerender, area = null, hitArea = null) {
+                const cur = slot.get(), block = isBlockV(cur) ? cur : ["Block", cur ? [cur] : []]
+                const commit = () => { if (block !== cur) slot.set(block); changed(); rerender() }
+                const list = el("div", "flex flex-col gap-2" + (depth ? " border-outline-variant" : ""))
+                if (depth) list.style.cssText = "padding-left: 16px; border-left-width: 2px; border-left-style: solid"
+                const scope = new Map(outer)
+                block[1].forEach((it, j) => {
+                    if (isBlockV(it)) {
+                        // a group of commands inside a block (e.g. one option of a random pick): move, copy, remove it whole
+                        const g = el("div", "flex flex-col gap-1")
+                        const head = el("div", "flex flex-wrap gap-2 items-center")
+                        const w = it[1]?.[0]?.[1]?.[0] === "ProbabilityWeight" ? ` (weight ${it[1][0][1][1]})` : ""
+                        head.appendChild(el("span", "text-sm text-on-surface-variant", (w ? "Option" : "Group") + w))
+                        const tools = el("span", "flex gap-1 ml-auto")
+                        const tool = (text, title, fn, off) => { const b = el("button", BTN, text); b.type = "button"; b.title = title; b.setAttribute("aria-label", title); b.disabled = off; b.onclick = () => { fn(); commit() }; tools.appendChild(b) }
+                        tool("↑", "Move up", () => { [block[1][j - 1], block[1][j]] = [block[1][j], block[1][j - 1]] }, j === 0)
+                        tool("↓", "Move down", () => { [block[1][j + 1], block[1][j]] = [block[1][j], block[1][j + 1]] }, j === block[1].length - 1)
+                        tool("Copy", "Copy it below", () => { block[1].splice(j + 1, 0, clone(it)) })
+                        tool("Remove", "Remove (with what's inside it)", () => { block[1].splice(j, 1) })
+                        head.appendChild(tools); g.appendChild(head)
+                        g.appendChild(blockEditor({ get: () => block[1][j], set: (b) => { block[1][j] = b } }, scope, depth + 1, rerender, area, hitArea))
+                        list.appendChild(g); return
+                    }
+                    if (!isItemV(it)) { list.appendChild(el("p", "text-sm", JSON.stringify(it))); return }
+                    const [name, ...ps] = it[1], info = infoOf(it)
+                    const card = el("div", "flex flex-col gap-1 p-3 rounded-2xl bg-surface-container-low")
+                    const head = el("div", "flex flex-wrap gap-2 items-baseline")
+                    head.appendChild(el("span", "font-semibold text-on-surface", info?.label ?? name))
+                    head.appendChild(el("span", "text-sm text-on-surface-variant", name + (info && !info.skills ? " · untested" : "")))
+                    if (info?.what) head.appendChild(el("span", "text-sm text-on-surface-variant", info.what))
+                    const tools = el("span", "flex gap-1 ml-auto")
+                    const tool = (text, title, fn, off) => { const b = el("button", BTN, text); b.type = "button"; b.title = title; b.setAttribute("aria-label", title); b.disabled = off; b.onclick = () => { fn(); commit() }; tools.appendChild(b) }
+                    tool("↑", "Move up", () => { [block[1][j - 1], block[1][j]] = [block[1][j], block[1][j - 1]] }, j === 0)
+                    tool("↓", "Move down", () => { [block[1][j + 1], block[1][j]] = [block[1][j], block[1][j + 1]] }, j === block[1].length - 1)
+                    tool("Copy", "Copy it below", () => { block[1].splice(j + 1, 0, clone(it)) })
+                    tool("Remove", "Remove (with what's inside it)", () => { block[1].splice(j, 1) })
+                    head.appendChild(tools); card.appendChild(head)
+                    if (!info) { card.appendChild(el("p", "text-sm text-error", "The game has no such command.")); list.appendChild(card); return }
+                    // ids it names: for its blocks, and for the commands after it in this block
+                    const named = []
+                    ps.forEach((p, i) => { const m = info.params[i]; if (m && mayBeId(m, p)) named.push([p, m.kind === "binds" ? `the ${m.label.replace(/^id of (the )?/, "").replace(/ \(on hit\)$/, "")} (#${p})` : `#${p} (${info.label})`]) })
+                    const inner = new Map([...scope, ...named])
+                    const main = el("div", "flex flex-col gap-1 text-sm"), usual = [], blocks = []
+                    ps.forEach((p, i) => {
+                        const meta = info.params[i], label = meta.label || `setting ${i + 1}`
+                        if (meta.type === "ActionDslExpression") {
+                            const sub = el("div", "flex flex-col gap-1 mt-1")
+                            sub.appendChild(el("span", "text-sm text-on-surface-variant", label + ":"))
+                            sub.appendChild(blockEditor({ get: () => it[1][i + 1], set: (b) => { it[1][i + 1] = b } }, inner, depth + 1, rerender, name === "CreateHitArea" && i === 19 ? it[1] : null, name === "CreateHitArea" && i === 22 ? it[1] : hitArea))
+                            blocks.push(sub); return
+                        }
+                        const line = el("div", "flex flex-wrap gap-2 items-center"), name_ = el("span", "text-on-surface-variant", label.replace("(radians)", "(degrees)"))
+                        name_.style.minWidth = "200px"; line.appendChild(name_)
+                        // an attack area's shape, or an effect on an area: kept in step (refit, then redrawn)
+                        const onArea = name === "ShowEffect" && area && (i === 1 || i === 2)
+                        const fits = (name === "CreateHitArea" && i === 8) || onArea
+                        const ctx = fits ? { onSet: () => { if (keepFit) fitArea(name === "CreateHitArea" ? it[1] : area); changed(); rerender() } } : {}
+                        if (name === "ShowEffect" && area && i === 1) ctx.list = effectList(area[9]?.[0])
+                        line.appendChild(valueEditor(it[1], i + 1, meta, meta.kind === "binds" ? new Map() : scope, rerender, ctx))
+                        // ids a command names (the new area, the hit target...): hidden in Default, under "more" otherwise
+                        if (meta.kind === "binds") { if (checkMode() !== "default") usual.push(line); return }
+                        const typical = meta.common?.[0] && JSON.stringify(meta.common[0][0]) === JSON.stringify(p)
+                        if (typical && (!meta.label || meta.label.startsWith("(inferred)"))) usual.push(line); else main.appendChild(line)
+                    })
+                    card.appendChild(main)
+                    if (name === "CreateNormalAttack") {
+                        const notes = []
+                        const mult = it[1][6], lo = isRangeV(mult) ? mult[0][rangeKeys(mult[0])[0]] : null, hi = topOf(mult)
+                        if (hitArea && lo !== null) {
+                            const h = hitsPerEnemy(hitArea)
+                            if (h.n !== null) {
+                                const tot = (m) => num(Math.round(m * h.n * 100) / 100)
+                                notes.push({ text: `The attack area can hit each enemy up to ${h.n} time${h.n === 1 ? "" : "s"}${h.every ? ` (every ${h.every} frames)` : ""}, so the damage multiplier adds up to ${tot(lo)}${lo === hi ? "" : ` → ${tot(hi)}`} per enemy${h.areas > 1 ? `, per area (the formation makes ${h.areas}: more where they overlap)` : ""}. (Hits × multiplier, from the settings; not measured in game.)` })
+                            }
+                        }
+                        // the element it hits as, against the effects drawn in the unit's own element
+                        const elem = it[1][2]
+                        if (typeof elem === "number" && elem !== 255 && JSON.stringify(currentProgram ?? []).includes('"ResolveByElement"'))
+                            notes.push({ text: `Hits as ${ELEMENT_NAMES[String(elem)] ?? "element " + elem}`, warn: "the skill's shared effects are drawn in the unit's own element, so it may look like another element than it hits as" })
+                        for (const n of notes) card.appendChild(el("p", "text-sm px-3 py-1 rounded-lg " + (n.warn ? "bg-tertiary-container text-on-tertiary-container" : "text-on-surface-variant"), n.text + (n.warn ? ` — ${n.warn}` : "")))
+                    }
+                    if (name === "ShowEffect") {
+                        const onArea = area && it[1][3] === area[19] ? area : null
+                        const view = el("button", BTN, viewerOpen.has(it[1]) ? "Hide effect" : "▶ View effect"); view.type = "button"
+                        const slotV = el("div", "flex flex-col")
+                        view.onclick = () => {
+                            if (viewerOpen.has(it[1])) { viewerOpen.delete(it[1]); slotV.innerHTML = ""; view.textContent = "▶ View effect" }
+                            else { viewerOpen.add(it[1]); slotV.appendChild(effectViewer(it[1], onArea)); view.textContent = "Hide effect" }
+                        }
+                        if (viewerOpen.has(it[1])) slotV.appendChild(effectViewer(it[1], onArea))
+                        card.append(view, slotV)
+                    }
+                    if (name === "CreateHitArea") for (const n of drawnNotes(it[1])) {
+                        card.appendChild(el("p", "text-sm px-3 py-1 rounded-lg " + (n.warn ? "bg-tertiary-container text-on-tertiary-container" : "text-on-surface-variant"), n.text + (n.warn ? ` — ${n.warn}` : "")))
+                    }
+                    if (usual.length) {
+                        const det = el("details", "text-sm"); det.appendChild(el("summary", "text-on-surface-variant cursor-pointer", `${usual.length} more (ids, and settings most of CN's skills leave as they are)`))
+                        for (const l of usual) det.appendChild(l)
+                        card.appendChild(det)
+                    }
+                    for (const b of blocks) card.appendChild(b)
+                    list.appendChild(card)
+                    for (const [k, t] of named) scope.set(k, t)
+                })
+                if (!block[1].length) list.appendChild(el("p", "text-sm text-on-surface-variant", "(nothing)"))
+                list.appendChild(addPicker((kind, name) => { block[1].push(newItem(kind, name, scope)); commit() }))
+                return list
+            }
+            function renderSkill() {
+                const box = $("tab-skill"); box.innerHTML = ""
+                if (tab !== "skill") return
+                if (!edit.skills.length) { box.appendChild(el("p", "text-on-surface-variant", "This unit has no skill rows.")); return }
+                box.appendChild(el("p", "text-sm text-on-surface-variant", "What the unit's skill does, from its script: each card is one command, run top to bottom; indented cards run inside the one above (after a wait, when an attack area appears, on each hit...). Change a setting, add, move or remove commands, or start from another unit's skill. Saving writes the script as a new file and points the skill at it; the skill's art (effects, cut-in) is the game's own."))
+                const fit = el("label", "flex gap-2 items-center text-sm text-on-surface"), fitBox = el("input"); fitBox.type = "checkbox"; fitBox.checked = keepFit
+                fitBox.onchange = () => { keepFit = fitBox.checked; prefs.set("skill-editor-fit", keepFit ? "1" : "0"); renderSkill() }
+                fit.append(fitBox, document.createTextNode("Keep effects in step with their attack areas (changing an area's size, or the effect on it, sets the effect's scale to fit)"))
+                box.appendChild(fit)
+                edit.skills.forEach((s, n) => {
+                    const sec = el("section", "flex flex-col p-5 border border-outline-variant rounded-3xl w-full gap-3")
+                    box.appendChild(sec)
+                    sec.appendChild(el("p", "text-sm text-on-surface-variant", "Reading the script..."))
+                    const from = s.program !== undefined ? Promise.resolve() : (s.script ? loadScript(s.script) : Promise.reject(new Error("no script in the skill row"))).then((text) => {
+                        programBase[s.key] = text; s.program = JSON.parse(text); s.from = s.script
+                    })
+                    const game = s.game?.script ? loadScript(s.game.script).then((t) => { gameBase[s.key] = t }).catch(() => { }) : Promise.resolve()
+                    Promise.all([skillData(), from, game]).then(() => drawSkill(sec, s, n)).catch((e) => { sec.innerHTML = ""; sec.appendChild(el("p", "text-error", "Couldn't read the script: " + e.message)) })
+                })
+            }
+            function drawSkill(sec, s, n) {
+                const redraw = () => drawSkill(sec, s, n)
+                sec.innerHTML = ""
+                const head = el("div", "flex flex-wrap gap-3 items-baseline")
+                const title = el("h3", "text-xl text-on-background font-semibold", (s.plus ? "Skill+: " : "Skill: ") + s.name)
+                head.appendChild(title)
+                if (skillChanged(s)) head.appendChild(el("span", "px-3 py-1 rounded-full text-sm bg-primary-container text-on-primary-container", "changed"))
+                const tools = el("div", "flex flex-wrap gap-2 ml-auto")
+                const borrow = el("button", BTN, "Start from another unit's skill"); borrow.type = "button"
+                const copyRow = el("div", "hidden")
+                borrow.onclick = () => openSkillCopy(s, redraw, copyRow)
+                const back = el("button", BTN, "Reset to game"); back.type = "button"
+                back.disabled = !gameBase[s.key] || JSON.stringify(s.program) === gameBase[s.key]
+                back.onclick = () => { s.program = JSON.parse(gameBase[s.key]); s.from = s.game.script; changed(); redraw() }
+                tools.append(borrow, back); head.appendChild(tools); sec.appendChild(head); sec.appendChild(copyRow)
+                sec.appendChild(skillTextFields(s, title))
+                sec.appendChild(el("p", "text-sm text-on-surface-variant", `Script: ${s.from}${s.from !== s.script ? ` (the skill uses ${s.script} until saved)` : ""}`))
+                const root = Array.isArray(s.program) && isBlockV(s.program[11]) ? s.program[11] : null
+                if (!root) { sec.appendChild(el("p", "text-on-surface-variant", "The script has no command block.")); return }
+                const st = scriptStats(root), lim = S.limits[checkMode()] ?? S.limits.default
+                sec.appendChild(el("p", "text-sm text-on-surface-variant", `${st.commands} commands · ${st.areas} attack area${st.areas === 1 ? "" : "s"} · ${st.effects} effect${st.effects === 1 ? "" : "s"} · ${st.depth} levels deep (the most in this mode: ${lim.commands} commands, ${lim.areas} areas, ${lim.depth} levels, or as big as the script you started from)`))
+                currentProgram = s.program
+                const tl = skillTimeline(root)
+                const stopEnd = tl.stops.length ? Math.max(...tl.stops.map((x) => x[1])) : 0
+                sec.appendChild(el("p", "text-sm text-on-surface-variant", `Runs about ${secs(tl.end)} from the start (Waits, attack areas, effects and ball moves added up; Repeat taken as interval × times). ` +
+                    (tl.stops.length ? `The ball is stopped ${tl.stops.map(([a, b]) => `from frame ${a} to ${b}`).join(", ")}.` : "The ball keeps moving the whole time (no Stop the ball).")))
+                const drift = tl.onBall.filter((x) => x.to === null || x.to > stopEnd)
+                // things that follow the ball move with it once it's free (Clara's whirlwind does this on purpose)
+                const what = [...new Set(drift.map((x) => x.what))].join(" and ")
+                if (drift.length) sec.appendChild(el("p", "text-sm text-on-surface-variant", tl.stops.length
+                    ? `${what[0].toUpperCase() + what.slice(1)} following the ball ${drift.some((x) => x.to === null) ? "last" : `last until frame ${Math.max(...drift.map((x) => x.to))}`}, past frame ${stopEnd} when the ball is free again: they move with it from then.`
+                    : `${what[0].toUpperCase() + what.slice(1)} following the ball move with it as it keeps going.`))
+                const prev = el("button", BTN, previewOpen.has(s.key) ? "Hide preview" : "▶ Preview skill"); prev.type = "button"
+                const prevSlot = el("div", "flex flex-col")
+                prev.onclick = () => {
+                    if (previewOpen.has(s.key)) { previewOpen.delete(s.key); prevSlot.innerHTML = ""; prev.textContent = "▶ Preview skill" }
+                    else { previewOpen.add(s.key); prevSlot.appendChild(skillPreview(s, prevSlot)); prev.textContent = "Hide preview" }
+                }
+                if (previewOpen.has(s.key)) prevSlot.appendChild(skillPreview(s, prevSlot))
+                sec.append(prev, prevSlot)
+                const msgs = el("ul", "flex flex-col gap-1 text-sm"); msgs.dataset.skillMsgs = String(n); sec.appendChild(msgs)
+                sec.appendChild(blockEditor({ get: () => s.program[11], set: (b) => { s.program[11] = b } }, new Map(), 0, redraw))
+                showSkillMsgs()
+            }
+            // the skill's name and description: the unit page's text, which the game doesn't write from the script,
+            // so it stays the old text after a script edit unless it's changed here too
+            function skillTextFields(s, title) {
+                const box = el("div", "flex flex-col gap-3")
+                const field = (label, key, area) => {
+                    const r = el("div", "flex flex-col gap-1")
+                    r.appendChild(el("label", "text-sm text-on-surface", label))
+                    const input = el(area ? "textarea" : "input", INPUT + " w-full max-w-[640px]" + (area ? " h-[96px] py-2" : ""))
+                    input.value = s[key] ?? ""; input.setAttribute("aria-label", `${s.plus ? "Skill+" : "Skill"} ${label.toLowerCase()}`)
+                    input.oninput = () => {
+                        s[key] = area ? input.value.replace(/\r\n?/g, "\n") : input.value.replace(/[\r\n]+/g, " ")
+                        if (key === "name") title.textContent = (s.plus ? "Skill+: " : "Skill: ") + s.name
+                        changed()
+                    }
+                    r.appendChild(input)
+                    r.appendChild(el("span", "text-sm text-on-surface-variant whitespace-pre-line", `Game: ${s.game[key] || "(empty)"}`))
+                    box.appendChild(r)
+                }
+                field("Name", "name", false)
+                field("Description", "description", true)
+                box.appendChild(el("p", "text-sm text-on-surface-variant", "The unit page shows this text. The game doesn't write it from the script, so after changing what the skill does, change the description too. Line breaks in the description show as new lines in game."))
+                return box
+            }
+            function showSkillMsgs() {
+                for (const ul of document.querySelectorAll("[data-skill-msgs]")) {
+                    const r = lastCheck?.scripts?.[Number(ul.dataset.skillMsgs)], g = lastCheck?.skills?.[Number(ul.dataset.skillMsgs)] ?? []
+                    ul.innerHTML = ""
+                    const errs = r ? r.errors : g
+                    for (const e of errs.slice(0, 12)) ul.appendChild(el("li", "px-3 py-1 rounded-lg bg-error-container text-on-error-container", "Can't save: " + e))
+                    if (errs.length > 12) ul.appendChild(el("li", "px-3 py-1 rounded-lg bg-error-container text-on-error-container", `...and ${errs.length - 12} more`))
+                    for (const w of (r?.warnings ?? []).slice(0, 12)) ul.appendChild(el("li", "px-3 py-1 rounded-lg bg-tertiary-container text-on-tertiary-container", w))
+                }
+            }
+            // start from another unit's skill (or Skill+): its whole script, to change from there
+            function openSkillCopy(s, redraw, row) {
+                row.innerHTML = ""; row.className = "flex flex-wrap gap-2 items-center p-3 rounded-2xl bg-surface-container-high"
+                row.appendChild(el("span", "text-sm text-on-surface-variant", "From unit"))
+                const q = el("input", INPUT + " min-w-[260px]"); q.setAttribute("list", "unit-list"); q.placeholder = "Name or id"; q.setAttribute("aria-label", "Unit to start from")
+                const picks = el("span", "flex flex-wrap gap-2"), close = el("button", BTN, "Close"); close.type = "button"
+                close.onclick = () => { row.innerHTML = ""; row.className = "hidden" }
+                q.onchange = () => {
+                    const typed = q.value.trim().toLowerCase(), id = idFrom(q.value) ?? units.find((u) => u.name.toLowerCase() === typed || u.cnName === q.value.trim())?.id
+                    picks.innerHTML = ""
+                    if (!id) return
+                    api("/unit/" + id).then((u) => {
+                        const choices = u.skills.filter((k) => k.script)
+                        if (!choices.length) picks.appendChild(el("span", "text-sm text-on-surface-variant", `${u.name} has no skill script.`))
+                        for (const k of choices) {
+                            const b = el("button", BTN, `${k.plus ? "Skill+" : "Skill"}: ${k.name}`); b.type = "button"; b.title = k.description || k.script
+                            b.onclick = () => loadScript(k.script).then((text) => { s.program = JSON.parse(text); s.from = k.script; changed(); redraw() })
+                            picks.appendChild(b)
+                        }
+                    }).catch((e) => picks.appendChild(el("span", "text-sm text-error", e.message)))
+                }
+                row.append(q, picks, close); q.focus()
+            }
+
+            // ---- copy a line ----
+            let copyInto = null
+            function openCopy(a, title) {
+                copyInto = a
+                $("copy-target").textContent = "into " + title
+                $("copy-panel").classList.replace("hidden", "flex")
+                $("copy-panel").scrollIntoView({ behavior: "smooth" })
+                $("copy-search").focus()
+            }
+            $("copy-close").onclick = () => $("copy-panel").classList.replace("flex", "hidden")
+            $("copy-search").addEventListener("change", () => {
+                const id = idFrom($("copy-search").value); if (!id) return
+                api(EP.lines(id)).then((u) => {
+                    const list = $("copy-lines"); list.innerHTML = ""
+                    const groups = [...u.abilities.map((x) => [`Ability ${x.slot}`, x.lines]), ["Leader skill", u.leader]]
+                    for (const [title, lines] of groups) for (const c of lines) {
+                        const li = el("li", "flex flex-wrap gap-3 items-center p-3 rounded-2xl bg-surface-container-low")
+                        li.appendChild(el("span", "flex-1 text-on-surface", `${title}: ${sentence(c)}`))
+                        const b = el("button", BTN, "Copy"); b.type = "button"
+                        b.onclick = () => {
+                            const line = [...c], first = copyInto.lines[0] ?? copyInto.game[0]
+                            for (let i = 0; i < 5; i++) if (i !== 5) line[i] = first?.[i] ?? line[i]
+                            line[5] = c[5]
+                            if (copyInto.lines.length >= D.maxLines) { $("message").textContent = `That ability already has ${D.maxLines} lines, the most.`; return }
+                            copyInto.lines.push(line); render(); changed()
+                            $("message").textContent = `Copied: ${sentence(c)}`
+                        }
+                        li.appendChild(b); list.appendChild(li)
+                    }
+                })
+            })
+
+            // ---- checks ----
+            function scheduleCheck() { clearTimeout(checkTimer); checkTimer = setTimeout(runCheck, 250) }
+            function runCheck() {
+                api(A() ? "/armament-check" : "/check", { id: unit.id, edit: payload(), mode: checkMode() }).then((res) => {
+                    lastCheck = res
+                    // each ability in the game's own words (its lines grouped as the unit page shows them), at both ends of its range
+                    for (const div of document.querySelectorAll("[data-ability-game]")) {
+                        const where = JSON.parse(div.dataset.abilityGame), leader = where[0] === "leader", arm = where[0] === "armament"
+                        const texts = ZH() && res.textsZh ? res.textsZh : res.texts
+                        const tx = arm ? texts?.abilities?.[0] : leader ? texts?.leader : texts?.abilities?.[where[1]]
+                        div.innerHTML = ""
+                        if (!tx) { div.className = "hidden"; continue }
+                        div.className = "flex flex-col gap-2 text-sm px-4 py-3 rounded-2xl bg-surface-container-high"
+                        div.appendChild(el("span", "text-on-surface-variant", A() ? "In game (the armament page's wording):" : "In game (the unit page's wording):"))
+                        const lineOf = (p) => arm ? edit.abilities[p.slot]?.lines[p.line] : leader ? edit.leader?.lines[p.line] : edit.abilities[where[1]]?.lines[p.line]
+                        const missing = (p) => p === null || typeof p === "object"
+                        const show = (label, list) => {
+                            const block = el("div", "flex flex-col gap-1")
+                            if (label) block.appendChild(el("span", "text-on-surface-variant", label))
+                            for (const p of list) {
+                                if (!missing(p)) { block.appendChild(el("span", "text-on-surface", p)); continue }
+                                const c = p && lineOf(p)
+                                if (editorWording && c) block.appendChild(el("span", "text-on-surface italic", "(editor's wording) " + sentence(c)))
+                                else block.appendChild(el("span", "text-on-surface-variant italic", `(a line the editor can't word like the game yet: the ${A() ? "armament" : "unit"} page shows it after saving)`))
+                            }
+                            div.appendChild(block)
+                        }
+                        if ([...tx.low, ...tx.high].some(missing)) {
+                            const tick = el("label", "flex gap-2 items-center text-on-surface-variant")
+                            const box = el("input"); box.type = "checkbox"; box.checked = editorWording
+                            box.onchange = () => { editorWording = box.checked; prefs.set("unit-editor-own-wording", box.checked ? "1" : "0"); runCheck() }
+                            tick.appendChild(box); tick.appendChild(document.createTextNode("Use the editor's wording where the game's can't be shown"))
+                            div.appendChild(tick)
+                        }
+                        if (JSON.stringify(tx.low) === JSON.stringify(tx.high)) show("", tx.high)
+                        else if (arm) { show("Armament level 1:", tx.low); show(`Armament level ${unit.maxLevel} (max):`, tx.high) }
+                        else { show(leader ? "Before awakening:" : "First Mana node:", tx.low); show(leader ? "After awakening:" : "All six nodes:", tx.high) }
+                    }
+                    for (const ul of document.querySelectorAll("[data-msgs]")) {
+                        const where = JSON.parse(ul.dataset.msgs)
+                        const r = where[0] === "leader" ? res.leader[where[1]] : res.abilities[where[1]]?.[where[2]]
+                        ul.innerHTML = ""
+                        if (!r) continue
+                        for (const e of r.errors) ul.appendChild(el("li", "px-3 py-1 rounded-lg bg-error-container text-on-error-container", "Can't save: " + e))
+                        for (const w of r.warnings) ul.appendChild(el("li", "px-3 py-1 rounded-lg " + (w.level === "strong" ? "bg-tertiary-container text-on-tertiary-container" : "bg-secondary-container text-on-secondary-container"), w.text))
+                    }
+                    showSkillMsgs()
+                    const dm = $("details-msgs")
+                    if (dm) { dm.innerHTML = ""; for (const e of res.details ?? []) dm.appendChild(el("li", "px-3 py-1 rounded-lg bg-error-container text-on-error-container", "Can't save: " + e)) }
+                    renderButtons()
+                    const bad = [...res.abilities.flat(), ...res.leader].filter((r) => r.errors.length).length + (res.details?.length ? 1 : 0)
+                    if (res.tooMany?.length) $("message").textContent = "Can't save: " + res.tooMany.join("; ") + "."
+                    else if (bad) $("message").textContent = `${bad} line(s) can't be saved yet: see the red notes.`
+                    else if (dirty()) $("message").textContent = "Unsaved changes."
+                }).catch(() => { })
+            }
+
+            // ---- save / undo / reset ----
+            $("save").onclick = () => {
+                $("save").disabled = true; $("message").textContent = "Saving..."
+                api(EP.one(unit.id), { edit: payload(), mode: checkMode() }).then((r) => {
+                    if (r.check) { lastCheck = r.check; $("message").textContent = "Some lines can't be saved: see the red notes."; return }
+                    $("message").textContent = r.saved ? `Saved ${r.saved} changed row(s). The CN game update is rebuilding: close and reopen the game to get it.` : "Nothing differs from the game: the change file was removed."
+                    loadUnit(unit.id, true); refreshKits()
+                }).catch((e) => { $("message").textContent = "Couldn't save: " + e.message; renderButtons() })
+            }
+            $("undo").onclick = () => loadUnit(unit.id, true)
+            $("reset").onclick = () => {
+                if (unit.custom) { $("message").textContent = "A custom unit's rows are in its own file: edit it back, or use Undo changes."; return }
+                if (!confirm(`Give ${unit.name} the game's own abilities and numbers back?`)) return
+                api(EP.one(unit.id) + "/reset", {}).then((r) => { $("message").textContent = r.reset ? "Reset: the CN game update is rebuilding with the game's own rows." : "Nothing was saved for this unit."; loadUnit(unit.id, true); refreshKits() })
+            }
+            window.addEventListener("beforeunload", (e) => { if (dirty()) { e.preventDefault(); e.returnValue = "" } })
+        })()
+    </script>
+    <script src="/public/js/parts-player.js"></script>
+    <script src="/public/js/skill-stage.js"></script>
+    <script src="/public/js/sidebar-status.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,441 @@
+<!doctype html>
+<html>
+
+<head>
+    <script src="/public/js/i18n.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/public/tailwind.css">
+    <title>Starpoint - Player</title>
+</head>
+
+<body
+    class="bg-background text-on-surface relative mt-16 m-auto max-w-screen-2xl min-h-screen box-border flex flex-col items-start px-3 pb-3">
+    <header class="flex gap-3 items-center md:justify-start justify-center mb-3 w-full">
+        <img src="/public/img/logo.png" class="w-9 h-9">
+        <h1 class="text-4xl mt-4 font-black mb-4 text-on-background">Starpoint</h1>
+    </header>
+    <div class="md:grid md:grid-cols-sidebar flex flex-col gap-5 w-full h-fit">
+        <nav class="px-3 py-5 gap-3 flex flex-col bg-surface-container-low rounded-3xl h-fit w-full">
+            <a href="/"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path
+                        d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Zm80-400h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z" />
+                </svg>
+                Overview
+            </a>
+            <a href="/settings" data-nav="settings"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M370-80l-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm70-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z" />
+                </svg>
+                Game settings
+            </a>
+            <a href="/events"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path
+                        d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-160 0q-17 0-28.5-11.5T280-440q0-17 11.5-28.5T320-480q17 0 28.5 11.5T360-440q0 17-11.5 28.5T320-400Zm320 0q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-160 0q-17 0-28.5-11.5T280-280q0-17 11.5-28.5T320-320q17 0 28.5 11.5T360-280q0 17-11.5 28.5T320-240Zm320 0q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z" />
+                </svg>
+                Events
+            </a>
+            <a href="/summons" data-nav="summons"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M480-80 371-371 80-480l291-109 109-291 109 291 291 109-291 109L480-80Z" />
+                </svg>
+                Summons
+            </a>
+            <a href="/campaigns" data-nav="campaigns"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M160-280v80h640v-80H160Zm0-440h88q-5-9-6.5-19t-1.5-21q0-50 35-85t85-35q30 0 55.5 15.5T460-826l20 26 20-26q18-24 44-39t56-15q50 0 85 35t35 85q0 11-1.5 21t-6.5 19h88q33 0 56.5 23.5T880-640v440q0 33-23.5 56.5T800-120H160q-33 0-56.5-23.5T80-200v-440q0-33 23.5-56.5T160-720Zm0 320h640v-240H596l84 114-64 46-136-184-136 184-64-46 82-114H160v240Zm200-320q17 0 28.5-11.5T400-760q0-17-11.5-28.5T360-800q-17 0-28.5 11.5T320-760q0 17 11.5 28.5T360-720Zm240 0q17 0 28.5-11.5T640-760q0-17-11.5-28.5T600-800q-17 0-28.5 11.5T560-760q0 17 11.5 28.5T600-720Z" />
+                </svg>
+                Campaigns
+            </a>
+            <a href="/news" data-nav="news"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M160-120q-33 0-56.5-23.5T80-200v-560q0-33 23.5-56.5T160-840h640q33 0 56.5 23.5T880-760v560q0 33-23.5 56.5T800-120H160Zm0-80h640v-560H160v560Zm80-80h480v-80H240v80Zm0-160h160v-240H240v240Zm240 0h240v-80H480v80Zm0-160h240v-80H480v80ZM160-200v-560 560Z" />
+                </svg>
+                News
+            </a>
+            <a href="/mail" data-nav="mail"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z" />
+                </svg>
+                Mail
+            </a>
+            <a href="/player"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path
+                        d="M40-160v-112q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v112H40Zm720 0v-120q0-44-24.5-84.5T666-434q51 6 96 20.5t84 35.5q36 20 55 44.5t19 53.5v120H760ZM360-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm400-160q0 66-47 113t-113 47q-11 0-28-2.5t-28-5.5q27-32 41.5-71t14.5-81q0-42-14.5-81T544-792q14-5 28-6.5t28-1.5q66 0 113 47t47 113ZM120-240h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0 320Zm0-400Z" />
+                </svg>
+                Players
+            </a>
+            <a href="/unit-editor" data-nav="unit-editor"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z" />
+                </svg>
+                Unit editor
+            </a>
+            <a href="https://github.com/NekoWeeb19/globalpoint"
+                class="px-5 py-3 flex gap-3 items-center rounded-full hover:bg-surface-container-high text-on-surface text-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    class="fill-on-surface">
+                    <path
+                        d="M320-240 80-480l240-240 57 57-184 184 183 183-56 56Zm320 0-57-57 184-184-183-183 56-56 240 240-240 240Z" />
+                </svg>
+                Source Code
+            </a>
+            <a href="https://github.com/Duosion/starpoint"
+                class="px-5 text-sm text-on-surface-variant hover:underline">Based on StarPoint</a>
+        </nav>
+        <article class="w-full flex flex-col">
+            <h1 class="text-4xl font-bold mb-4 text-on-background">Player "{{playerName}}"</h1>
+            <h2 class="text-2xl text-on-surface-variant mt-2">"{{playerComment}}"</h2>
+            <section
+                class="mt-5 flex flex-col items-center justify-center p-5 border border-outline-variant bg-surface-container rounded-3xl w-full gap-5">
+                <h3 class="text-xl text-on-background font-semibold mt-2">Download a copy of this player's save data in
+                    JSON
+                    format.</h3>
+                <a href="/api/player/save?id={{playerId}}"
+                    class="text-base bg-primary text-on-primary h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-primary before:hover:opacity-[0.12] transition-opacity">
+                    Download Save
+                </a>
+            </section>
+            <form
+                class="mt-5 flex flex-col items-center justify-center p-5 border border-outline-variant bg-surface-container rounded-3xl w-full gap-5"
+                method="post" action="/api/player/save?id={{playerId}}" enctype="multipart/form-data">
+                <h3 class="text-xl text-on-background font-semibold mt-2">Upload new save data.</h3>
+                <input id="save-data" name="save-data" type="file" accept=".json,.txt" required />
+                {{uploadError}}
+                <button type="submit"
+                    class="text-base bg-primary text-on-primary h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-primary before:hover:opacity-[0.12] transition-opacity">
+                    Upload Save
+                </button>
+            </form>
+            <section id="save-tools" data-player-id="{{playerId}}"
+                class="mt-5 flex flex-col items-center justify-center p-5 border border-outline-variant bg-surface-container rounded-3xl w-full gap-4">
+                <h3 class="text-xl text-on-background font-semibold mt-2">Save tools</h3>
+                <p class="text-on-surface-variant text-center">Close the game before using these, then reopen it.</p>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <button type="button" data-tool="clone" class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-surface before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">Clone save</button>
+                    <button type="button" data-tool="reset-parties" class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-surface before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">Reset parties</button>
+                    <button type="button" data-tool="clear-mailbox" class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-surface before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">Clear mailbox</button>
+                    <button type="button" data-tool="reset-account" class="text-base border border-error text-error h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-error before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">Reset account</button>
+                    <button type="button" data-tool="delete" class="text-base border border-error text-error h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-error before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">Delete save</button>
+                </div>
+                <ul class="text-sm text-on-surface-variant flex flex-col gap-1 max-w-2xl">
+                    <li><b>Clone save:</b> a full copy as a new player (for testing, or a save to keep). Play it by picking it under Players &gt; Active account.</li>
+                    <li><b>Reset parties:</b> every normal party back to the game's default (the hero alone), e.g. if a party breaks the game.</li>
+                    <li><b>Clear mailbox:</b> removes unclaimed mails without claiming them. The never-ending mails come back unless they're switched off on Game settings.</li>
+                    <li><b>Reset account:</b> starts this save over as a brand-new player (the tutorial first), on the same account, so the game keeps playing it with no other setup. Everything in the save is lost.</li>
+                    <li><b>Delete save:</b> removes this player for good. The save the game plays on can't be deleted.</li>
+                </ul>
+                <p id="save-tools-message" class="text-on-surface text-center" role="status"></p>
+            </section>
+            <script>
+                (function () {
+                    const box = document.getElementById("save-tools")
+                    const playerId = Number(box.dataset.playerId)
+                    const message = document.getElementById("save-tools-message")
+                    const questions = {
+                        "clone": "Make a full copy of this save as a new player?",
+                        "reset-parties": "Put every normal party of this save back to the default (the hero alone)? Your party setups are lost. Close the game first.",
+                        "clear-mailbox": "Remove every unclaimed mail of this save without claiming it? This can't be undone. Close the game first.",
+                        "reset-account": "Start this save over as a brand-new player? Everything in it (units, items, progress) is lost. This can't be undone (download the save first to keep a copy). Close the game first.",
+                        "delete": "Delete this save for good? This can't be undone (download the save first to keep a copy)."
+                    }
+                    const done = {
+                        "clone": (r) => `Copied as player ${r.playerId} ("${r.name}"). <a class="underline" href="/player/${r.playerId}">Open it</a>, or play it by picking it under Players &gt; Active account.`,
+                        "reset-parties": () => "Parties reset to the default. Reopen the game.",
+                        "clear-mailbox": (r) => `${r.cleared} unclaimed mail(s) removed. Reopen the game.`,
+                        "reset-account": (r) => `Reset: the account starts over as player ${r.playerId}. Reopen the game to play the tutorial. Going to the new save...`,
+                        "delete": () => "Deleted. Going back to the player list..."
+                    }
+                    for (const button of box.querySelectorAll("[data-tool]")) {
+                        button.addEventListener("click", async () => {
+                            const tool = button.dataset.tool
+                            if (!confirm(questions[tool])) return
+                            if ((tool === "delete" || tool === "reset-account") && !confirm("Really " + (tool === "delete" ? "delete" : "reset") + " player " + playerId + "? Last chance.")) return
+                            for (const b of box.querySelectorAll("button")) b.disabled = true
+                            message.textContent = "Working..."
+                            try {
+                                const response = await fetch("/api/player/" + tool, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: playerId }) })
+                                const reply = await response.json().catch(() => ({}))
+                                if (!response.ok) throw new Error(reply.message || response.statusText)
+                                message.innerHTML = done[tool](reply)
+                                if (tool === "delete") setTimeout(() => location.href = "/player", 1500)
+                                if (tool === "reset-account") setTimeout(() => location.href = "/player/" + reply.playerId, 2500)
+                            } catch (error) {
+                                message.textContent = "Error: " + error.message
+                            } finally {
+                                if (tool !== "delete" && tool !== "reset-account") for (const b of box.querySelectorAll("button")) b.disabled = false
+                            }
+                        })
+                    }
+                })()
+            </script>
+            <form
+                class="mt-5 flex flex-col items-center justify-center p-5 border border-outline-variant bg-surface-container rounded-3xl w-full gap-5"
+                method="get" action="/api/server/removeCharacter"
+                onsubmit="return confirm('Remove unit ' + this.characterId.value + ' from this save? Its level, Mana Boards and party places go with it. This can't be undone (download the save first to keep a copy).')">
+                <h3 class="text-xl text-on-background font-semibold mt-2">Remove a unit</h3>
+                <p class="text-on-surface-variant text-center">Takes a unit out of this save, e.g. before deleting a custom unit. Close the game first, then reopen it.</p>
+                <div class="flex flex-row items-center justify-center">
+                    <input name="playerId" value="{{playerId}}" type="hidden" />
+                    <input class="my-input" id="removeCharacterId" name="characterId" type="number" placeholder="unit id" required />
+                </div>
+                <button type="submit"
+                    class="text-base bg-primary text-on-primary h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-primary before:hover:opacity-[0.12] transition-opacity">
+                    Remove from save
+                </button>
+            </form>
+            <form
+                class="mt-5 flex flex-col items-center justify-center p-5 border border-outline-variant bg-surface-container rounded-3xl w-full gap-5"
+                method="get" action="/api/server/activeMission">
+                <h3 class="text-xl text-on-background font-semibold mt-2">Active missions (testing)</h3>
+                <p class="text-on-surface-variant text-center">Unlock a mission's reward, then restart the game and claim it from the missions screen.</p>
+                <div class="flex flex-row items-center justify-center">
+                    <input id="activeMissionPlayerId" name="playerId" value="{{playerId}}" type="hidden" />
+                    <select class="my-select" id="activeMissionId" name="missionId" required>
+                            <optgroup label="Beginner">
+                                <option value="11010">11010 - Read a character story</option>
+                                <option value="11020">11020 - Equip a character with equipment</option>
+                                <option value="11030">11030 - Awaken equipment once</option>
+                                <option value="11040">11040 - Set up a Unison character</option>
+                                <option value="11050">11050 - Clear Main Quest Chapter 1</option>
+                                <option value="11060">11060 - Clear any-element Daily Dungeon</option>
+                                <option value="11070">11070 - Unlock an ability on the Mana Board</option>
+                                <option value="11080">11080 - Clear the Daily Exp &amp; Mana Dungeon</option>
+                                <option value="11090">11090 - Strengthen a character with Level Enhancement</option>
+                                <option value="11100">11100 - Clear Main Quest Chapter 2</option>
+                                <option value="11110">11110 - Complete all Beginner missions</option>
+                            </optgroup>
+                            <optgroup label="Elementary">
+                                <option value="12010">12010 - Buy an item in the Treasure Shop</option>
+                                <option value="12020">12020 - Clear Main Quest Chapter 3</option>
+                                <option value="12030">12030 - Raise a character to Lv. 40 or higher</option>
+                                <option value="12040">12040 - Evolve a character</option>
+                                <option value="12050">12050 - Clear Main Quest Chapter 4</option>
+                                <option value="12060">12060 - Clear the Lv. 50 Daily Dungeon</option>
+                                <option value="12070">12070 - Clear Expert Quest Chapter 1</option>
+                                <option value="12080">12080 - Clear a Boss Battle 3 times</option>
+                                <option value="12090">12090 - Clear an Intermediate Boss Battle</option>
+                                <option value="12100">12100 - Clear the gate to the deep layers in the Collapse realm</option>
+                                <option value="12110">12110 - Complete all Elementary missions</option>
+                            </optgroup>
+                            <optgroup label="Intermediate">
+                                <option value="13010">13010 - Clear Main Quest Chapter 5</option>
+                                <option value="13020">13020 - Evolve 6 characters</option>
+                                <option value="13030">13030 - Clear Main Quest Chapter 6</option>
+                                <option value="13040">13040 - Raise a character&#x27;s level cap</option>
+                                <option value="13050">13050 - Clear the Lv. 60 Daily Dungeon</option>
+                                <option value="13060">13060 - Clear a Lv. 50 stage in the Collapse realm</option>
+                                <option value="13070">13070 - Clear a stage in the Profound realm</option>
+                                <option value="13080">13080 - Clear an Advanced Boss Battle</option>
+                                <option value="13090">13090 - Clear every Main Quest up to Chapter 6 with SS rank</option>
+                                <option value="13100">13100 - Exchange for equipment at the Boss Coin exchange</option>
+                                <option value="13110">13110 - Complete all Intermediate missions</option>
+                            </optgroup>
+                            <optgroup label="Advanced">
+                                <option value="14010">14010 - Take on a Practice Battle</option>
+                                <option value="14020">14020 - Clear Main Quest Chapter 7</option>
+                                <option value="14030">14030 - Clear every Expert Quest up to Chapter 6 with SS rank</option>
+                                <option value="14040">14040 - Clear an Advanced+ Boss Battle</option>
+                                <option value="14050">14050 - Awaken equipment to Lv. 5</option>
+                                <option value="14060">14060 - Equip a character with an Ability Soul</option>
+                                <option value="14070">14070 - Obtain a Bond Token</option>
+                                <option value="14080">14080 - Obtain the character Murakumo</option>
+                                <option value="14090">14090 - Clear a Lv. 60 stage in the Collapse realm</option>
+                                <option value="14100">14100 - Clear a Lv. 70 stage in the Collapse realm</option>
+                                <option value="14110">14110 - Complete all Advanced missions</option>
+                            </optgroup>
+                    </select>
+                </div>
+                <div class="flex gap-3 flex-wrap justify-center">
+                    <button type="submit" name="action" value="unlock"
+                        class="text-base bg-primary text-on-primary h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-primary before:hover:opacity-[0.12] transition-opacity">
+                        Unlock
+                    </button>
+                    <button type="submit" name="action" value="reset"
+                        class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-surface before:hover:opacity-[0.12] transition-opacity">
+                        Reset
+                    </button>
+                </div>
+            </form>
+            <section
+                class="mt-5 flex flex-col items-center justify-center p-5 border border-outline-variant bg-surface-container rounded-3xl w-full gap-5">
+                <h3 class="text-xl text-on-background font-semibold mt-2">Story and rank</h3>
+                <p class="text-on-surface-variant text-center">Close the game first, then reopen it after. <b>Unlock all chapters</b> marks every main story stage cleared (no clear rewards; units that join in the story arrive at the next login). <b>Set rank</b> moves the player rank up or down (no rank-up rewards). Neither can be undone, so back up the save first if unsure.</p>
+                <button type="button" id="unlockChapters" data-player-id="{{playerId}}"
+                    class="text-base bg-primary text-on-primary h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-primary before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">
+                    Unlock all chapters
+                </button>
+                <div class="flex gap-3 flex-wrap justify-center items-center">
+                    <label for="rankValue" class="text-on-surface">Rank</label>
+                    <input id="rankValue" type="number" min="1" max="250" step="1" placeholder="1-250"
+                        class="w-[110px] h-[40px] px-3 rounded-xl border border-outline-variant bg-surface text-on-surface">
+                    <button type="button" id="setRank" data-player-id="{{playerId}}"
+                        class="text-base bg-primary text-on-primary h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-primary before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">
+                        Set rank
+                    </button>
+                </div>
+                <p id="saveSetupMessage" class="text-sm text-on-surface-variant text-center" role="status"></p>
+            </section>
+            <script>
+                (function () {
+                    const message = document.getElementById("saveSetupMessage")
+                    const unlock = document.getElementById("unlockChapters")
+                    const setRank = document.getElementById("setRank")
+                    const rankInput = document.getElementById("rankValue")
+                    async function send(button, url, body, question) {
+                        if (!confirm(question)) return
+                        button.disabled = true
+                        message.textContent = "Working..."
+                        try {
+                            const response = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+                            const reply = await response.json().catch(() => ({}))
+                            if (!response.ok) throw new Error(reply.message || response.statusText)
+                            message.textContent = reply.message
+                        } catch (error) {
+                            message.textContent = "Error: " + error.message
+                        } finally {
+                            button.disabled = false
+                        }
+                    }
+                    unlock.addEventListener("click", () => send(unlock, "/api/server/save/unlockChapters",
+                        { playerId: Number(unlock.dataset.playerId) },
+                        "Mark every main story stage cleared? This can't be undone."))
+                    setRank.addEventListener("click", () => {
+                        const rank = Number(rankInput.value)
+                        if (!Number.isInteger(rank) || rank < 1 || rank > 250) { message.textContent = "Enter a rank from 1 to 250."; return }
+                        send(setRank, "/api/server/save/rank", { playerId: Number(setRank.dataset.playerId), rank },
+                            `Set this player's rank to ${rank}? Rank-up rewards aren't given.`)
+                    })
+                })()
+            </script>
+            <section id="coop-partners" data-player-id="{{playerId}}"
+                class="mt-5 flex flex-col items-center justify-center p-5 border border-outline-variant bg-surface-container rounded-3xl w-full gap-5">
+                <h3 class="text-xl text-on-background font-semibold mt-2">Co-op partners</h3>
+                <p class="text-on-surface-variant text-center">Pick which of this save's parties join co-op rooms as COM partners. A picked party is skipped when it's the one you're using or has no units, and the usual order fills in: parties named "NPC" (matching the stage's element first, e.g. "Water NPC"), then the strongest. Takes effect at the next co-op room; no game restart needed.</p>
+                <div class="flex gap-3 flex-wrap justify-center items-center">
+                    <label for="coopPartner1" class="text-on-surface">Partner 1</label>
+                    <select id="coopPartner1" class="max-w-full rounded-2xl border border-outline-variant bg-surface-container-low text-on-surface px-4 py-3"></select>
+                    <label for="coopPartner2" class="text-on-surface">Partner 2</label>
+                    <select id="coopPartner2" class="max-w-full rounded-2xl border border-outline-variant bg-surface-container-low text-on-surface px-4 py-3"></select>
+                </div>
+                <div class="flex gap-3 flex-wrap justify-center">
+                    <button type="button" id="coopPartnersSave"
+                        class="text-base bg-primary text-on-primary h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-primary before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">
+                        Save partners
+                    </button>
+                    <button type="button" id="coopPartnersClear"
+                        class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center disabled:opacity-40 disabled:pointer-events-none">
+                        Clear
+                    </button>
+                </div>
+                <p id="coopPartnersMessage" class="text-sm text-on-surface-variant text-center" role="status"></p>
+            </section>
+            <script>
+                (function () {
+                    const section = document.getElementById("coop-partners")
+                    const playerId = Number(section.dataset.playerId)
+                    const selects = [document.getElementById("coopPartner1"), document.getElementById("coopPartner2")]
+                    const message = document.getElementById("coopPartnersMessage")
+                    const saveButton = document.getElementById("coopPartnersSave")
+                    const clearButton = document.getElementById("coopPartnersClear")
+                    function fill(parties, picks) {
+                        selects.forEach((select, i) => {
+                            select.textContent = ""
+                            const none = document.createElement("option")
+                            none.value = ""
+                            none.textContent = "Automatic"
+                            select.appendChild(none)
+                            for (const party of parties) {
+                                const option = document.createElement("option")
+                                option.value = String(party.partyId)
+                                option.textContent = "Party " + party.partyId + ": " + (party.name || "(no name)") + (party.units === 0 ? " (empty)" : "")
+                                option.disabled = party.units === 0
+                                select.appendChild(option)
+                            }
+                            select.value = picks[i] === undefined ? "" : String(picks[i])
+                        })
+                    }
+                    async function load() {
+                        try {
+                            const response = await fetch("/api/server/save/coopPartners?playerId=" + playerId)
+                            const reply = await response.json()
+                            if (!response.ok) throw new Error(reply.message || response.statusText)
+                            fill(reply.parties, reply.picks)
+                        } catch (error) {
+                            message.textContent = "Error: " + error.message
+                        }
+                    }
+                    async function save(picks) {
+                        saveButton.disabled = clearButton.disabled = true
+                        message.textContent = "Saving..."
+                        try {
+                            const response = await fetch("/api/server/save/coopPartners", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ playerId, picks }) })
+                            const reply = await response.json().catch(() => ({}))
+                            if (!response.ok) throw new Error(reply.message || response.statusText)
+                            message.textContent = reply.message
+                            selects.forEach((select, i) => { select.value = reply.picks[i] === undefined ? "" : String(reply.picks[i]) })
+                        } catch (error) {
+                            message.textContent = "Error: " + error.message
+                        } finally {
+                            saveButton.disabled = clearButton.disabled = false
+                        }
+                    }
+                    saveButton.addEventListener("click", () => save(selects.map(select => select.value === "" ? null : Number(select.value))))
+                    clearButton.addEventListener("click", () => save([null, null]))
+                    load()
+                })()
+            </script>
+        </article>
+    </div>
+    <script src="/public/js/sidebar-status.js" defer></script>
+</body>
+<style>
+    .my-select {
+        background-color: var(--md-sys-color-surface-container);
+        border: 1px solid #9CA3AF;
+        border-radius: 0.375rem;
+        padding: 0.25rem;
+        width: fit-content;
+    }
+
+    .my-input {
+        background-color: var(--md-sys-color-surface-container);
+        border: 1px solid #9CA3AF;
+        border-radius: 0.375rem;
+        padding: 0.25rem;
+        width: 5rem;
+    }
+
+    .my-input::-webkit-inner-spin-button {
+        /* display: none; <- Crashes Chrome on hover */
+        -webkit-appearance: none;
+        margin: 0;
+        /* <-- Apparently some margin are still there even though it's hidden */
+    }
+
+    .my-input[type=number] {
+        -moz-appearance: textfield; /* Firefox */
+    }
+</style>
+
+</html>

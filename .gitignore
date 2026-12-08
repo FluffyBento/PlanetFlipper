@@ -1,0 +1,37 @@
+ignore/
+node_modules
+out
+mitm_redirect
+.database
+scripts/in
+.cdn
+.misc
+web/public/tailwind.css
+scripts/__pycache__
+dist
+build
+.coredns/coredns.exe
+.mitmproxy/mitmproxy.exe
+.mitmproxy/mitmweb.exe
+.mitmproxy/mitmdump.exe
+.unzip-temp
+.cn-cdn
+# local only: request/server logs (contain viewer ids), old CoreDNS tool, stray archives and shortcuts
+logs/
+.coredns/
+/*.zip
+*.url
+banner-files.txt
+download_cdn.bat
+
+# your own settings (made from .env.example by setup)
+.env
+
+# the game app and OBB are not ours to host: never commit them (people download them from the Drive)
+/apk/
+*.apk
+*.obb
+# the Unit editor's saves on this PC (your own edits and skill scripts, like a save file)
+assets/custom_units/changes/
+assets/custom_units/skills/
+scripts/gacha_seeds/physics.js
