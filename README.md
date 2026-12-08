@@ -1,4 +1,4 @@
-# PlanetFlipper — World Flipper Revival (Android)
+# PlanetFlipper: World Flipper Revival (Android)
 
 An Android Pinball Action-RPG inspired by **World Flipper**, built with Kotlin, Jetpack Compose, a custom 60 FPS Pinball-RPG physics engine, and authentic World Flipper Global unit/equipment/world data.
 
