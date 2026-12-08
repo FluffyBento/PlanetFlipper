@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.PlanetFlipper" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#FF0A0E1A</item>
+        <item name="android:navigationBarColor">#FF0A0E1A</item>
+        <item name="android:windowBackground">#FF0A0E1A</item>
+    </style>
+</resources>
