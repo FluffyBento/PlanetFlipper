@@ -39,6 +39,7 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk dist/PlanetFlipper-debug.apk
 
       - name: Upload APK Artifact
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: PlanetFlipper-APK
@@ -46,11 +47,13 @@ jobs:
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: PlanetFlipper v1.0.${{ github.run_number }}
           body: |
-            Automated Gradle APK build for **PlanetFlipper** (World Flipper Pinball-RPG recreation).
+            Automated Gradle APK build for **PlanetFlipper** (World Flipper Pinball-RPG offline recreation).
             Download `PlanetFlipper-debug.apk` below to install on Android (Android 7.0+ / API 24+).
           files: dist/PlanetFlipper-debug.apk
           prerelease: false
