@@ -42,6 +42,8 @@ jobs:
           ls -la /tmp/nodejs-mobile
 
       - name: Build server and stage for Companion
+        env:
+          NODE_OPTIONS: "--max-old-space-size=6144"
         run: |
           npm ci --ignore-scripts
           npx tsc -p .
